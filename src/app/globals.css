@@ -1,70 +1,137 @@
-html,
-body {
-  --bs-light-rgb: 236, 236, 236;
-  box-sizing: border-box;
-  height: 100%;
-  padding: 0;
-  margin: 0;
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --mm-cream: #f6f5f1;
+  --mm-green-dark: #02261f;
+  --mm-yellow: #e8e08c;
 }
 
-.wrapper {
-  box-sizing: border-box;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
+/* Navbar */
+.mm-navbar {
+  background: #031c17;
+  padding: 0.75rem 0;
 }
 
-.custom-navbar {
-  background-color: #1b774e;
-  padding-top: 20px;
-  padding-bottom: 50px;
+.mm-navbar .navbar-brand,
+.mm-navbar .nav-link {
+  color: var(--mm-cream);
+}
+
+.mm-btn-login,
+.mm-btn-signup {
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.4rem 1.5rem;
+}
+
+.mm-btn-login {
+  background: transparent;
+  color: var(--mm-cream);
+  border: 1.5px solid var(--mm-cream);
+}
+
+.mm-btn-login:hover,
+.mm-btn-login:focus-visible {
+  background: var(--mm-cream);
+  color: var(--mm-green-dark);
+}
+
+.mm-btn-signup {
+  background: var(--mm-yellow);
+  color: #12201c;
+  border: 1.5px solid var(--mm-yellow);
+}
+
+.mm-btn-signup:hover,
+.mm-btn-signup:focus-visible {
+  background: #f1eba6;
+  border-color: #f1eba6;
+  color: #12201c;
+}
+
+/* Landing page */
+body:has(.facility-landing) {
+  background: var(--mm-green-dark) url('/bg_landingpg.png') center / cover no-repeat fixed;
+  color: var(--mm-cream);
+}
+
+/* Navbar goes translucent on the landing page only */
+body:has(.facility-landing) .mm-navbar {
+  background: rgba(0, 18, 14, 0.72);
+  backdrop-filter: blur(1px);
 }
 
 .facility-landing {
-  flex: 1;
-  background-color: #274937;
-  color: white;
+  min-height: calc(100vh - 76px);
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 40px 20px;
+}
+
+.facility-content {
+  padding: 3rem 0 3rem 9.5vw;
+  color: var(--mm-cream);
+}
+
+.facility-content h1,
+.facility-content p {
+  text-transform: uppercase;
 }
 
 .facility-content h1 {
-  font-size: 3rem;
+  font-family: 'Space Grotesk', 'Arial', sans-serif;
   font-weight: 700;
-  margin-bottom: 10px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin: 0 0 1rem;
 }
 
 .facility-content p {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin-bottom: 32px;
+  font-family: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+  line-height: 1.2;
+  margin: 1.5rem 0 0;
 }
 
-.facility-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 22px;
+.facility-logo {
+  display: block;
+  width: min(62vw, 1000px);
+  height: auto;
+  margin-left: -5.5vw; 
 }
 
-.facility-button {
-  background-color: white;
-  color: #1c774e;
-  border: none;
-  border-radius: 12px;
-  width: 216px;
-  height: 64px;
+/* Logged-in navbar items */
+.mm-navbar .mm-nav-reports {
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 1.35rem;
-  font-weight: 700;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1.1rem;
 }
 
-.facility-button:hover {
-  background-color: #eeeeee;
-  color: #006838;
+.mm-nav-icon {
+  filter: brightness(0) invert(1);
+  transform: translateY(5px);
+}
+
+.mm-navbar .mm-nav-user .nav-link {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-left: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .facility-content {
+    padding: 2rem 1.25rem;
+  }
+
+  .facility-logo {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.facility-landing) {
+    background-attachment: scroll;
+  }
 }
