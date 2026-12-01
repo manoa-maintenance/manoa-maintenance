@@ -1,18 +1,19 @@
+
 'use client';
 
-import { signIn } from 'next-auth/react'; // v5 compatible
+import { signIn } from 'next-auth/react';
 import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import './signin.css';
 
 /** The sign in page. */
 const SignIn = () => {
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const target = e.target as typeof e.target & {
-      email: { value: string };
-      password: { value: string };
-    };
-    const email = target.email.value;
-    const password = target.password.value;
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
     await signIn('credentials', {
       callbackUrl: '/list',
       email,
@@ -21,33 +22,89 @@ const SignIn = () => {
   };
 
   return (
-    <main>
+    <main className="signin-page">
       <Container>
-        <Row className="justify-content-center">
-          <Col xs={5}>
-            <h1 className="text-center">Sign In</h1>
-            <Card>
-              <Card.Body>
+        <Row className="align-items-center justify-content-center">
+
+          {/* Left side branding */}
+          <Col lg={6} md={12} className="signin-branding">
+            <i className="bi bi-tools branding-icon" />
+
+            <h1>
+              Manoa
+              <br />
+              Maintenance
+            </h1>
+
+            <h4>REPORT. REPAIR. IMPROVE.</h4>
+
+            <p>
+              Help build a better campus, one maintenance
+              report at a time.
+            </p>
+          </Col>
+
+          {/* Right side sign in form */}
+          <Col lg={5} md={8} xs={12}>
+            <Card className="signin-card">
+              <Card.Body className="p-4 p-md-5">
+
+                <h2>Welcome Back!</h2>
+
+                <p className="signin-subtitle">
+                  Sign in to your maintenance account.
+                </p>
+
                 <Form method="post" onSubmit={handleSubmit}>
-                  <Form.Group controlId="formBasicEmail">
-                    <Form.Label>Email</Form.Label>
-                    <input name="email" type="text" className="form-control" />
+
+                  <Form.Group
+                    controlId="formBasicEmail"
+                    className="mb-3"
+                  >
+                    <Form.Label>Email Address</Form.Label>
+
+                    <Form.Control
+                      name="email"
+                      type="email"
+                      placeholder="Enter your email"
+                      autoComplete="email"
+                      required
+                    />
                   </Form.Group>
-                  <Form.Group>
+
+                  <Form.Group
+                    controlId="formBasicPassword"
+                    className="mb-4"
+                  >
                     <Form.Label>Password</Form.Label>
-                    <input name="password" type="password" className="form-control" />
+
+                    <Form.Control
+                      name="password"
+                      type="password"
+                      placeholder="Enter your password"
+                      autoComplete="current-password"
+                      required
+                    />
                   </Form.Group>
-                  <Button type="submit" className="mt-3">
-                    Signin
+
+                  <Button
+                    type="submit"
+                    className="signin-button"
+                  >
+                    Sign In
                   </Button>
+
                 </Form>
+
+                <div className="signup-text">
+                  Don&apos;t have an account?{' '}
+                  <a href="/auth/signup">Sign Up</a>
+                </div>
+
               </Card.Body>
-              <Card.Footer>
-                Don&apos;t have an account?
-                <a href="/auth/signup">Sign up</a>
-              </Card.Footer>
             </Card>
           </Col>
+
         </Row>
       </Container>
     </main>
