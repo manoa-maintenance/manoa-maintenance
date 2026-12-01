@@ -49,6 +49,21 @@
   color: #12201c;
 }
 
+/* Green action buttons on the Browse page (Apply, Add Report) */
+.btn-mm-green,
+.btn-mm-green:focus-visible {
+  background: #024731;
+  border: 1.5px solid #024731;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-mm-green:hover {
+  background: #013624;
+  border-color: #013624;
+  color: #fff;
+}
+
 /* Landing page */
 body:has(.facility-landing) {
   background: var(--mm-green-dark) url('/bg_landingpg.png') center / cover no-repeat fixed;
@@ -100,17 +115,12 @@ body:has(.facility-landing) .mm-navbar {
 }
 
 /* Logged-in navbar items */
-.mm-navbar .mm-nav-reports {
+.mm-navbar .mm-nav-link {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   font-weight: 600;
-  font-size: 1.1rem;
-}
-
-.mm-nav-icon {
-  filter: brightness(0) invert(1);
-  transform: translateY(5px);
+  font-size: 0.933rem; /* 2pt smaller than the previous 1.1rem */
 }
 
 .mm-navbar .mm-nav-user .nav-link {

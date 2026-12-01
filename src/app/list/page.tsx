@@ -1,46 +1,83 @@
 import { Col, Container, Row, Table } from 'react-bootstrap';
+import { ReportStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import StuffItem from '@/components/StuffItem';
-import { loggedInProtectedPage } from '@/lib/page-protection';
+import ReportItem from '@/components/ReportItem';
+import ReportFilters from '@/components/ReportFilters';
 import { auth } from '@/lib/auth';
 
-/** Render a list of stuff for the logged in user. */
-const ListPage = async () => {
-  // Protect the page, only logged in users can access it.
+type BrowsePageProps = {
+  searchParams: Promise<{ location?: string; status?: string }>;
+};
+
+/** Browse all maintenance reports submitted by students, with location and status filters. Public. */
+const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
+  const { location = '', status = '' } = await searchParams;
+  const trimmedLocation = location.trim();
+  const isValidStatus = (Object.values(ReportStatus) as string[]).includes(status);
+
   const session = await auth();
-  loggedInProtectedPage(
-    session as {
-      user: { email: string; id: string; name: string };
-    } | null,
-  );
-  const owner = (session && session.user && session.user.email) || '';
-  const stuff = await prisma.stuff.findMany({
+  const email = session?.user?.email;
+  const isAdmin = session?.user?.role === 'ADMIN';
+
+  const reports = await prisma.maintenanceReport.findMany({
     where: {
-      owner,
+      ...(trimmedLocation && { location: { contains: trimmedLocation, mode: 'insensitive' } }),
+      ...(isValidStatus && { status: status as ReportStatus }),
     },
+    orderBy: { createdAt: 'desc' },
   });
-  // console.log(stuff);
+
+  // IDs of the reports the signed-in user has favorited, so each star starts in the right state.
+  const favoritedIds = new Set(
+    email
+      ? (
+          await prisma.favorite.findMany({
+            where: { user: { email } },
+            select: { reportId: true },
+          })
+        ).map((favorite) => favorite.reportId)
+      : [],
+  );
+
   return (
     <main>
       <Container id="list" fluid className="py-3">
         <Row>
           <Col>
-            <h1>Stuff</h1>
-            <Table striped bordered hover>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Quantity</th>
-                  <th>Condition</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {stuff.map((item) => (
-                  <StuffItem key={item.id} {...item} />
-                ))}
-              </tbody>
-            </Table>
+            <h1>Browse Reports</h1>
+            {/* Add Report links to the Submit page, which doesn't exist yet. Signed-out visitors sign in first. */}
+            <ReportFilters
+              location={trimmedLocation}
+              status={isValidStatus ? status : ''}
+              addReportHref={session ? '/submit' : `/auth/signin?callbackUrl=${encodeURIComponent('/submit')}`}
+            />
+            {reports.length === 0 ? (
+              <p className="text-muted">No reports match these filters.</p>
+            ) : (
+              <Table striped bordered hover responsive>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th className="text-center">Favorite</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {reports.map((report) => (
+                    <ReportItem
+                      key={report.id}
+                      {...report}
+                      showFavorite
+                      initiallyFavorited={favoritedIds.has(report.id)}
+                      isAdmin={isAdmin}
+                    />
+                  ))}
+                </tbody>
+              </Table>
+            )}
           </Col>
         </Row>
       </Container>
@@ -48,4 +85,4 @@ const ListPage = async () => {
   );
 };
 
-export default ListPage;
+export default BrowsePage;

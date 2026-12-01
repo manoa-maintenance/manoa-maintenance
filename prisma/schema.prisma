@@ -19,10 +19,11 @@ enum Role {
 }
 
 model User {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
-  password String
-  role     Role   @default(USER)
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  role      Role       @default(USER)
+  favorites Favorite[]
 }
 
 enum Condition {
@@ -62,5 +63,18 @@ model MaintenanceReport {
   category    ReportCategory
   status      ReportStatus   @default(PENDING)
   owner       String
+  photoUrl    String?
   createdAt   DateTime       @default(now())
+  favorites   Favorite[]
+}
+
+model Favorite {
+  id        Int               @id @default(autoincrement())
+  userId    Int
+  reportId  Int
+  createdAt DateTime          @default(now())
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  report    MaintenanceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reportId])
 }

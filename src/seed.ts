@@ -1,5 +1,5 @@
 import { prisma } from './lib/prisma';
-import { Role, Condition } from '@prisma/client';
+import { Role, Condition, ReportCategory, ReportStatus } from '@prisma/client';
 import { hash } from 'bcrypt';
 import * as config from '../config/settings.development.json';
 
@@ -34,6 +34,25 @@ async function main() {
         condition,
       },
     });
+  }
+  // Only seed sample reports into an empty table so re-running the seed does not duplicate them.
+  const reportCount = await prisma.maintenanceReport.count();
+  if (reportCount === 0) {
+    for (const report of config.defaultReports) {
+      console.log(`  Adding report: ${report.title}`);
+      await prisma.maintenanceReport.create({
+        data: {
+          title: report.title,
+          description: report.description,
+          location: report.location,
+          category: report.category as ReportCategory,
+          status: report.status as ReportStatus,
+          owner: report.owner,
+        },
+      });
+    }
+  } else {
+    console.log(`  Skipping sample reports: ${reportCount} already exist`);
   }
 }
 main()

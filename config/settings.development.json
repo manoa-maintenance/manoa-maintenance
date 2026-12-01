@@ -8,5 +8,39 @@
     { "name": "Bicycle", "quantity": 2, "owner": "john@foo.com", "condition": "poor" },
     { "name": "Banana", "quantity": 2, "owner": "admin@foo.com", "condition": "good" },
     { "name": "Boogie Board", "quantity": 2, "owner": "admin@foo.com", "condition": "excellent" }
+  ],
+  "defaultReports": [
+    {
+      "title": "Water fountain not working",
+      "description": "The water fountain outside the second floor restrooms gives no water when the button is pressed.",
+      "location": "Hamilton Library, 2nd floor",
+      "category": "WATER_FOUNTAIN",
+      "status": "PENDING",
+      "owner": "john@foo.com"
+    },
+    {
+      "title": "Vending machine out of order",
+      "description": "The snack vending machine takes money but does not drop the item. Display shows an error code.",
+      "location": "Sinclair Library, ground floor",
+      "category": "VENDING_MACHINE",
+      "status": "IN_PROGRESS",
+      "owner": "admin@foo.com"
+    },
+    {
+      "title": "Broken sidewalk tile",
+      "description": "A cracked sidewalk tile creates a trip hazard near the bus stop.",
+      "location": "Campus Center, Lower Campus Road",
+      "category": "SIDEWALK",
+      "status": "PENDING",
+      "owner": "john@foo.com"
+    },
+    {
+      "title": "Restroom out of paper towels",
+      "description": "The paper towel dispenser in the men's restroom has been empty for several days.",
+      "location": "Art Building, 1st floor",
+      "category": "BATHROOM",
+      "status": "RESOLVED",
+      "owner": "john@foo.com"
+    }
   ]
 }
