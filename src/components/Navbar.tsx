@@ -1,11 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
-import { BoxArrowRight, Lock, Tools } from 'react-bootstrap-icons';
+import { BoxArrowRight, Lock, Star, Tools } from 'react-bootstrap-icons';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
@@ -15,6 +14,13 @@ const NavBar: React.FC = () => {
   const userWithRole = session?.user as { email: string; randomKey: string } | undefined;
   const role = userWithRole?.randomKey;
 
+  /**
+   * Links to pages that require a signed-in user. Signed-out visitors are sent to the
+   * sign-in page with callbackUrl set, so they land on the clicked page after logging in.
+   */
+  const protectedHref = (target: string) =>
+    session ? target : `/auth/signin?callbackUrl=${encodeURIComponent(target)}`;
+
   return (
     <Navbar expand="lg" variant="dark" className="mm-navbar">
       <Container fluid className="px-5">
@@ -23,9 +29,36 @@ const NavBar: React.FC = () => {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="navbar-nav" />
         <Navbar.Collapse id="navbar-nav">
-          <Nav className="me-auto justify-content-start">
+          <Nav className="me-auto justify-content-start gap-3">
+            <Nav.Link
+              as={Link}
+              id="browse-reports-nav"
+              href="/list"
+              active={pathName === '/list'}
+              className="mm-nav-link"
+            >
+              Browse Reports
+            </Nav.Link>
+            <Nav.Link
+              as={Link}
+              id="submit-report-nav"
+              href={protectedHref('/submit')}
+              active={pathName === '/submit'}
+              className="mm-nav-link"
+            >
+              Submit Report
+            </Nav.Link>
+            <Nav.Link
+              as={Link}
+              id="dashboard-nav"
+              href={protectedHref('/dashboard')}
+              active={pathName === '/dashboard'}
+              className="mm-nav-link"
+            >
+              My Dashboard
+            </Nav.Link>
             {currentUser && role === 'ADMIN' && (
-              <Nav.Link id="admin-stuff-nav" href="/admin" active={pathName === '/admin'}>
+              <Nav.Link as={Link} id="admin-stuff-nav" href="/admin" active={pathName === '/admin'}>
                 Admin
               </Nav.Link>
             )}
@@ -34,22 +67,6 @@ const NavBar: React.FC = () => {
           <Nav className="align-items-lg-center gap-4">
             {status === 'loading' ? null : session ? (
               <>
-                <Nav.Link
-                  as={Link}
-                  id="view-reports-nav"
-                  href="#"
-                  active={pathName === '/list'}
-                  className="mm-nav-reports"
-                >
-                  <Image
-                    src="/report_icon.svg"
-                    alt=""
-                    width={36}
-                    height={36}
-                    className="mm-nav-icon"
-                  />
-                  View Reports
-                </Nav.Link>
                 <NavDropdown
                   id="login-dropdown"
                   title={displayName}
@@ -57,6 +74,9 @@ const NavBar: React.FC = () => {
                   menuVariant="dark"
                   className="mm-nav-user"
                 >
+                  <NavDropdown.Item id="login-dropdown-favorites" href="/favorites">
+                    <Star /> My Favorites
+                  </NavDropdown.Item>
                   <NavDropdown.Item id="login-dropdown-sign-out" href="/api/auth/signout">
                     <BoxArrowRight /> Sign Out
                   </NavDropdown.Item>

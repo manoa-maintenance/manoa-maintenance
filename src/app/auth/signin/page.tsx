@@ -3,6 +3,23 @@
 import { signIn } from 'next-auth/react'; // v5 compatible
 import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 
+/**
+ * Returns the callbackUrl query parameter if it is a path inside this site, otherwise /list.
+ * Only same-site relative paths are allowed to prevent open redirects.
+ */
+const getSafeCallbackUrl = (): string => {
+  const fallback = '/list';
+  try {
+    const callbackUrl = new URLSearchParams(window.location.search).get('callbackUrl');
+    if (callbackUrl && callbackUrl.startsWith('/') && !callbackUrl.startsWith('//')) {
+      return callbackUrl;
+    }
+  } catch {
+    // Fall through to the default if the query string cannot be read.
+  }
+  return fallback;
+};
+
 /** The sign in page. */
 const SignIn = () => {
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -14,7 +31,7 @@ const SignIn = () => {
     const email = target.email.value;
     const password = target.password.value;
     await signIn('credentials', {
-      callbackUrl: '/list',
+      callbackUrl: getSafeCallbackUrl(),
       email,
       password,
     });
