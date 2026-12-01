@@ -1,0 +1,132 @@
+
+/* Construction blueprint background */
+.signout-page {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+  color: #f5f5ef;
+  background-color: #052e29;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.2) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.2) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      rgba(0, 0, 0, 0.15) 2px,
+      transparent 3px
+    );
+
+  background-size: 50px 50px, 50px 50px, 15px 15px;
+}
+
+/* Sign out card */
+.signout-card {
+  background-color: rgba(3, 30, 25, 0.96);
+  color: #f5f5ef;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Sign out icon */
+.signout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 25px;
+
+  background-color: rgba(234, 226, 142, 0.08);
+  border: 1px solid rgba(234, 226, 142, 0.4);
+  border-radius: 50%;
+
+  color: #eae28e;
+  font-size: 40px;
+}
+
+/* Heading */
+.signout-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Description */
+.signout-subtitle {
+  color: #b5c9c2;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Sign out button */
+.signout-card .signout-button {
+  width: 100%;
+  padding: 13px;
+  background-color: #eae28e;
+  color: #052e29;
+  border: 1px solid #eae28e;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.signout-card .signout-button:hover {
+  background-color: #d7cd70;
+  border-color: #d7cd70;
+  color: #052e29;
+  transform: translateY(-2px);
+}
+
+/* Cancel button */
+.signout-card .cancel-button {
+  width: 100%;
+  padding: 13px;
+  background-color: transparent;
+  color: #f5f5ef;
+  border: 1px solid #b5c9c2;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.signout-card .cancel-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #f5f5ef;
+  color: #f5f5ef;
+  transform: translateY(-2px);
+}
+
+/* Bottom branding */
+.signout-branding {
+  color: #b5c9c2;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-top: 30px;
+  margin-bottom: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+  .signout-card h2 {
+    font-size: 1.7rem;
+  }
+
+  .signout-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 30px;
+  }
+
+  .signout-branding {
+    font-size: 0.65rem;
+  }
+}

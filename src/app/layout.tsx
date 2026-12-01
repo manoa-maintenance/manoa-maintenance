@@ -4,6 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import "./globals.css";
 import NavBar from '@/components/Navbar';
 import Providers from './providers';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 
 const geistSans = Geist({
