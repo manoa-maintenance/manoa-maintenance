@@ -17,16 +17,18 @@ const DashboardPage = async () => {
 
   const email = session?.user?.email || '';
 
-  const submittedReports = await prisma.maintenanceReport.findMany({
-    where: { owner: email },
-    orderBy: { createdAt: 'desc' },
-  });
-
-  const favorites = await prisma.favorite.findMany({
-    where: { user: { email } },
-    include: { report: true },
-    orderBy: { createdAt: 'desc' },
-  });
+  // Run both lookups at the same time; they don't depend on each other.
+  const [submittedReports, favorites] = await Promise.all([
+    prisma.maintenanceReport.findMany({
+      where: { owner: email },
+      orderBy: { createdAt: 'desc' },
+    }),
+    prisma.favorite.findMany({
+      where: { user: { email } },
+      include: { report: true },
+      orderBy: { createdAt: 'desc' },
+    }),
+  ]);
 
   return (
     <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
