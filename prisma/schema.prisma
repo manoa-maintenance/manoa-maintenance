@@ -24,6 +24,7 @@ model User {
   password  String
   role      Role       @default(USER)
   favorites Favorite[]
+  comments  Comment[]
 }
 
 enum Condition {
@@ -66,6 +67,13 @@ model MaintenanceReport {
   photoUrl    String?
   createdAt   DateTime       @default(now())
   favorites   Favorite[]
+  comments    Comment[]
+
+  // Browse filters by category and status and sorts by date; Dashboard looks up by owner.
+  @@index([createdAt])
+  @@index([owner])
+  @@index([status])
+  @@index([category])
 }
 
 model Favorite {
@@ -77,4 +85,20 @@ model Favorite {
   report    MaintenanceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
   @@unique([userId, reportId])
+  // Lets Postgres find a report's favorites quickly (Browse loads them per report).
+  @@index([reportId])
+}
+
+// Comments are shown anonymously. The author is stored only so they (and admins) can delete them.
+model Comment {
+  id        Int               @id @default(autoincrement())
+  reportId  Int
+  userId    Int
+  body      String
+  createdAt DateTime          @default(now())
+  report    MaintenanceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@index([userId])
 }

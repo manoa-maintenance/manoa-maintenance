@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
-import { BoxArrowRight, Lock, Star, Tools } from 'react-bootstrap-icons';
+import { BoxArrowRight, Lock, Tools } from 'react-bootstrap-icons';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
@@ -74,9 +74,6 @@ const NavBar: React.FC = () => {
                   menuVariant="dark"
                   className="mm-nav-user"
                 >
-                  <NavDropdown.Item id="login-dropdown-favorites" href="/favorites">
-                    <Star /> My Favorites
-                  </NavDropdown.Item>
                   <NavDropdown.Item id="login-dropdown-sign-out" href="/api/auth/signout">
                     <BoxArrowRight /> Sign Out
                   </NavDropdown.Item>

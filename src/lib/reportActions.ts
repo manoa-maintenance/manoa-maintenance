@@ -100,13 +100,13 @@ export async function toggleFavorite(reportId: number): Promise<{ favorited: boo
   });
   if (existing) {
     await prisma.favorite.delete({ where: { id: existing.id } });
-    revalidatePath('/favorites');
+    revalidatePath('/dashboard');
     revalidatePath(`/report/${reportId}`);
     return { favorited: false };
   }
 
   await prisma.favorite.create({ data: { userId: user.id, reportId } });
-  revalidatePath('/favorites');
+  revalidatePath('/dashboard');
   revalidatePath(`/report/${reportId}`);
   return { favorited: true };
 }
@@ -133,5 +133,67 @@ export async function updateReportStatus(reportId: number, status: ReportStatus)
   });
   revalidatePath(`/report/${reportId}`);
   revalidatePath('/list');
-  revalidatePath('/favorites');
+  revalidatePath('/dashboard');
+}
+
+const MAX_COMMENT_LENGTH = 500;
+
+/**
+ * Adds an anonymous comment from the signed-in user to a report.
+ * @param reportId the report being commented on.
+ * @param body the comment text.
+ */
+export async function addComment(reportId: number, body: string): Promise<{ error?: string }> {
+  const session = await auth();
+  const email = session?.user?.email;
+  if (!email) {
+    return { error: 'You must be signed in to comment.' };
+  }
+  const user = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+  if (!user) {
+    return { error: 'No account found for this session.' };
+  }
+
+  const text = body.trim();
+  if (!text || text.length > MAX_COMMENT_LENGTH) {
+    return { error: `Comments must be 1 to ${MAX_COMMENT_LENGTH} characters.` };
+  }
+
+  const report = await prisma.maintenanceReport.findUnique({ where: { id: reportId }, select: { id: true } });
+  if (!report) {
+    return { error: 'This report no longer exists.' };
+  }
+
+  await prisma.comment.create({ data: { reportId, userId: user.id, body: text } });
+  revalidatePath(`/report/${reportId}`);
+  return {};
+}
+
+/**
+ * Deletes a comment. Allowed for the comment's author and for administrators.
+ * @param commentId the comment to delete.
+ */
+export async function deleteComment(commentId: number): Promise<{ error?: string }> {
+  const session = await auth();
+  const email = session?.user?.email;
+  if (!email) {
+    return { error: 'You must be signed in to delete a comment.' };
+  }
+  const comment = await prisma.comment.findUnique({
+    where: { id: commentId },
+    select: { reportId: true, user: { select: { email: true } } },
+  });
+  if (!comment) {
+    return { error: 'This comment has already been deleted.' };
+  }
+
+  const isAdmin = session?.user?.role === 'ADMIN';
+  const isAuthor = comment.user.email === email;
+  if (!isAuthor && !isAdmin) {
+    return { error: 'You can only delete your own comments.' };
+  }
+
+  await prisma.comment.delete({ where: { id: commentId } });
+  revalidatePath(`/report/${comment.reportId}`);
+  return {};
 }
