@@ -9,6 +9,7 @@ import FavoriteButton from '@/components/FavoriteButton';
 import StatusSelect from '@/components/StatusSelect';
 import CommentsPanel, { CommentView } from '@/components/CommentsPanel';
 import { reportCategoryLabels, reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
+import DeleteReportButton from '@/components/DeleteReportButton';
 
 type ReportDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -149,9 +150,18 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
               <p style={{ whiteSpace: 'pre-line' }}>{report.description}</p>
 
               <div className="d-flex flex-wrap align-items-start gap-3 pt-3 border-top">
-                <FavoriteButton reportId={report.id} initiallyFavorited={favorite !== null} />
-                {isAdmin && <StatusSelect reportId={report.id} status={report.status} />}
-              </div>
+                <FavoriteButton
+                reportId={report.id}
+                initiallyFavorited={favorite !== null}
+                />
+                
+                {isAdmin && (
+                  <>
+                    <DeleteReportButton reportId={report.id} />
+                    <StatusSelect reportId={report.id} status={report.status} />
+                  </>
+                )}
+                </div>
             </section>
           </Col>
 
