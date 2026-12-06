@@ -197,3 +197,26 @@ export async function deleteComment(commentId: number): Promise<{ error?: string
   revalidatePath(`/report/${comment.reportId}`);
   return {};
 }
+
+/**
+ * Permanently deletes a report.
+ * Only administrators may delete reports.
+ */
+export async function deleteReport(reportId: number): Promise<void> {
+  const session = await auth();
+
+  if (!session?.user || session.user.role !== 'ADMIN') {
+    throw new Error('Only administrators can delete reports.');
+  }
+
+  if (!Number.isInteger(reportId) || reportId < 1) {
+    throw new Error('Invalid report ID.');
+  }
+
+  await prisma.maintenanceReport.delete({
+    where: { id: reportId },
+  });
+
+  revalidatePath('/list');
+  revalidatePath('/favorites');
+}
