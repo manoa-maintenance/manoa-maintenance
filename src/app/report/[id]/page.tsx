@@ -40,7 +40,17 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
   const [favorite, related, rawComments] = await Promise.all([
     email ? prisma.favorite.findFirst({ where: { reportId, user: { email } }, select: { id: true } }) : null,
     prisma.maintenanceReport.findMany({
-      where: { location: report.location, NOT: { id: reportId } },
+      where: {
+        ...(report.latitude !== null && report.longitude !== null
+          ? {
+              latitude: report.latitude,
+              longitude: report.longitude,
+            }
+          : {
+              location: report.location,
+            }),
+        NOT: { id: reportId },
+      },
       orderBy: { createdAt: 'desc' },
       take: 5,
     }),

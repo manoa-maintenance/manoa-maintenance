@@ -5,7 +5,7 @@ import "./globals.css";
 import NavBar from '@/components/Navbar';
 import Providers from './providers';
 import 'bootstrap-icons/font/bootstrap-icons.css';
-
+import 'leaflet/dist/leaflet.css';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
