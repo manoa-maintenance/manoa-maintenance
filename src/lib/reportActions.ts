@@ -7,6 +7,7 @@ import { ReportCategory, ReportStatus } from '@prisma/client';
 import { revalidatePath } from 'next/cache';
 import { auth } from './auth';
 import { prisma } from './prisma';
+import { campusLocations } from './campusLocations';
 
 const PHOTO_EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -32,6 +33,10 @@ export async function createReport(formData: FormData): Promise<CreateReportResu
 
   const title = String(formData.get('title') ?? '').trim();
   const location = String(formData.get('location') ?? '').trim();
+  const building = String(formData.get('building') ?? '').trim();
+  const campusLocation = campusLocations.find(
+    (item) => item.name === building,
+  );
   const description = String(formData.get('description') ?? '').trim();
   const category = String(formData.get('category') ?? '');
   const photo = formData.get('photo');
@@ -39,14 +44,17 @@ export async function createReport(formData: FormData): Promise<CreateReportResu
   if (!title || title.length > 100) {
     return { error: 'Title is required and must be 100 characters or fewer.' };
   }
-  if (!location || location.length > 200) {
-    return { error: 'Location is required and must be 200 characters or fewer.' };
+  if (!location || `${building}, ${location}`.length > 200) {
+    return { error: 'Location is required and must be 200 characters or fewer, including the building name.' };
   }
   if (!description || description.length > 1000) {
     return { error: 'Description is required and must be 1000 characters or fewer.' };
   }
   if (!(Object.values(ReportCategory) as string[]).includes(category)) {
     return { error: 'Please choose a category.' };
+  }
+  if (!campusLocation) {
+    return { error: 'Please select a valid campus building.' };
   }
 
   let photoUrl: string | null = null;
@@ -68,7 +76,9 @@ export async function createReport(formData: FormData): Promise<CreateReportResu
   const report = await prisma.maintenanceReport.create({
     data: {
       title,
-      location,
+      location: `${building}, ${location}`,
+      latitude: campusLocation.latitude,
+      longitude: campusLocation.longitude,
       description,
       category: category as ReportCategory,
       owner: email,

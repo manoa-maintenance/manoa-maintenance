@@ -18,6 +18,8 @@ const ReportItem = ({
   id,
   title,
   location,
+  latitude,
+  longitude,
   category,
   status,
   createdAt,
@@ -30,7 +32,13 @@ const ReportItem = ({
       <Link href={`/report/${id}`}>{title}</Link>
     </td>
     <td>{reportCategoryLabels[category]}</td>
-    <td>{location}</td>
+    <td>
+      {latitude !== null && longitude !== null ? (
+        <Link href={`/map?report=${id}`}>{location}</Link>
+      ) : (
+        location
+      )}
+    </td>
     <td>
       {isAdmin ? (
         <StatusSelect reportId={id} status={status} />

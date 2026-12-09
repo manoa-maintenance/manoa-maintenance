@@ -50,6 +50,15 @@ const NavBar: React.FC = () => {
             </Nav.Link>
             <Nav.Link
               as={Link}
+              id="campus-map-nav"
+              href="/map"
+              active={pathName === '/map'}
+              className="mm-nav-link"
+            >
+              Campus Map
+            </Nav.Link>
+            <Nav.Link
+              as={Link}
               id="dashboard-nav"
               href={protectedHref('/dashboard')}
               active={pathName === '/dashboard'}

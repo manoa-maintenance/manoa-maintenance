@@ -61,6 +61,8 @@ model MaintenanceReport {
   title       String
   description String
   location    String
+  latitude    Float?
+  longitude   Float?
   category    ReportCategory
   status      ReportStatus   @default(PENDING)
   owner       String
