@@ -63,7 +63,7 @@ const SignUp = () => {
 
       // Sign in after creating the account.
       await signIn('credentials', {
-        callbackUrl: '/add',
+        callbackUrl: '/dashboard',
         email: data.email,
         password: data.password,
       });
