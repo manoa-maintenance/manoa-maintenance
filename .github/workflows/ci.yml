@@ -58,7 +58,7 @@ jobs:
         run: rm -rf tests/playwright-auth-sessions/*
       # Playwright should start the server automatically using webServer config
       - name: Run Playwright tests
-        run: npm run playwright
+        run: npx playwright test --workers=1
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
         if: always() && env.ACT != 'true'
