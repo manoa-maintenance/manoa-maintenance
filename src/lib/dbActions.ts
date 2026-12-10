@@ -2,9 +2,10 @@
 
 import { Condition } from '@prisma/client';
 import { Stuff } from '@prisma/client';
-import { hash } from 'bcrypt';
+import { compare, hash } from 'bcrypt';
 import { redirect } from 'next/navigation';
 import { prisma } from './prisma';
+import { auth } from '@/lib/auth';
 
 /**
  * Adds a new stuff to the database.
@@ -79,15 +80,40 @@ export async function createUser(credentials: { email: string; password: string 
   });
 }
 
+
 /**
  * Changes the password of an existing user in the database.
- * @param credentials, an object with the following properties: email, password.
+ * Verifies the current password before updating it.
  */
-export async function changePassword(credentials: { email: string; password: string }) {
-  // console.log(`changePassword data: ${JSON.stringify(credentials, null, 2)}`);
+export async function changePassword(credentials: {
+  email: string;
+  oldpassword: string;
+  password: string;
+}) {
+  const session = await auth();
+
+  if (!session?.user?.email || session.user.email !== credentials.email) {
+    throw new Error('Unauthorized');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+  });
+
+  if (!user) {
+    throw new Error('User not found');
+  }
+
+  const isValidPassword = await compare(credentials.oldpassword, user.password);
+
+  if (!isValidPassword) {
+    throw new Error('Current password is incorrect');
+  }
+
   const password = await hash(credentials.password, 10);
+
   await prisma.user.update({
-    where: { email: credentials.email },
+    where: { email: session.user.email },
     data: {
       password,
     },
