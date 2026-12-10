@@ -11,8 +11,7 @@ const NavBar: React.FC = () => {
   const pathName = usePathname();
   const currentUser = session?.user?.email;
   const displayName = session?.user?.name ?? currentUser;
-  const userWithRole = session?.user as { email: string; randomKey: string } | undefined;
-  const role = userWithRole?.randomKey;
+  const role = session?.user?.role;
 
   /**
    * Links to pages that require a signed-in user. Signed-out visitors are sent to the
