@@ -4,7 +4,7 @@ const BASE_URL = process.env.PLAYWRIGHT_TEST_BASE_URL || 'http://localhost:3000'
 
 test.slow();
 
-// Test that an administrator can sign in and access the Admin page
+// Test that an administrator can access the Admin page
 test('admin can access the admin page', async ({ getUserPage }) => {
   // Sign in using the administrator account
   const page = await getUserPage('admin@foo.com', 'changeme');
@@ -23,38 +23,25 @@ test('admin can access the admin page', async ({ getUserPage }) => {
   // Navigate to the Admin page
   await page.locator('#admin-stuff-nav').click();
 
-  // Verify that the administrator reaches the correct page
+  // Verify that the correct page is displayed
   await expect(page).toHaveURL(/\/admin\/?$/);
 
-  // Verify that the Admin page displays its existing sections
+  // Verify that the User Management heading is displayed
   await expect(
-    page.getByRole('heading', { name: 'List Stuff Admin' }),
-  ).toBeVisible();
-
-  await expect(
-    page.getByRole('heading', { name: 'List Users Admin' }),
+    page.getByRole('heading', { name: 'User Management' }),
   ).toBeVisible();
 
   // Close the browser context
   await page.context().close();
 });
 
-// Test that the Admin page displays its existing tables
-test('admin can view the admin tables', async ({ getUserPage }) => {
+// Test that administrators can view registered users
+test('admin can view registered users', async ({ getUserPage }) => {
   // Sign in using the administrator account
   const page = await getUserPage('admin@foo.com', 'changeme');
 
   // Open the Admin page
   await page.goto(`${BASE_URL}/admin`);
-
-  // Verify that the Stuff table is displayed
-  await expect(
-    page.getByRole('columnheader', { name: 'Quantity' }),
-  ).toBeVisible();
-
-  await expect(
-    page.getByRole('columnheader', { name: 'Condition' }),
-  ).toBeVisible();
 
   // Verify that the Users table is displayed
   await expect(
@@ -64,6 +51,15 @@ test('admin can view the admin tables', async ({ getUserPage }) => {
   await expect(
     page.getByRole('columnheader', { name: 'Role' }),
   ).toBeVisible();
+
+  // Verify that registered users are listed
+  await expect(page.getByRole('cell', { name: 'admin@foo.com' })).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'john@foo.com' })).toBeVisible();
+
+  // Verify that the old inventory table is removed
+  await expect(
+    page.getByRole('heading', { name: 'List Stuff Admin' }),
+  ).toHaveCount(0);
 
   // Close the browser context
   await page.context().close();
