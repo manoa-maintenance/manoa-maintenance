@@ -2,15 +2,36 @@
 
 import { FormEvent, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Alert, Button, Col, Form, Row, Spinner, OverlayTrigger, Popover } from 'react-bootstrap';
+import {
+  Alert,
+  Button,
+  Col,
+  Form,
+  Row,
+  Spinner,
+  OverlayTrigger,
+  Popover,
+} from 'react-bootstrap';
 import { InfoCircle } from 'react-bootstrap-icons';
 import { ReportCategory } from '@prisma/client';
+import { upload } from '@vercel/blob/client';
 import { createReport } from '@/lib/reportActions';
 import { reportCategoryLabels } from '@/lib/reportLabels';
 import { campusLocations } from '@/lib/campusLocations';
 
 const categories = Object.values(ReportCategory);
-const sortedBuildings = [...campusLocations].sort((a, b) => a.name.localeCompare(b.name));
+const sortedBuildings = [...campusLocations].sort((a, b) =>
+  a.name.localeCompare(b.name),
+);
+
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
+const ALLOWED_PHOTO_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+];
 
 /** Form for submitting a new maintenance report. On success it opens the new report's page. */
 const SubmitReportForm: React.FC = () => {
@@ -27,34 +48,90 @@ const SubmitReportForm: React.FC = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     const formData = new FormData(event.currentTarget);
     setError('');
+
     startTransition(async () => {
-      const result = await createReport(formData);
-      if (result.error) {
-        setError(result.error);
-      } else if (result.id) {
-        router.push(`/report/${result.id}`);
+      try {
+        const photo = formData.get('photo');
+
+        if (photo instanceof File && photo.size > 0) {
+          if (!ALLOWED_PHOTO_TYPES.includes(photo.type)) {
+            setError('Photo must be a JPEG, PNG, WebP or GIF image.');
+            return;
+          }
+
+          if (photo.size > MAX_PHOTO_BYTES) {
+            setError('Photo must be 5 MB or smaller.');
+            return;
+          }
+
+          const filename = `uploads/${crypto.randomUUID()}-${photo.name}`;
+
+          const blob = await upload(filename, photo, {
+            access: 'public',
+            handleUploadUrl: '/api/upload',
+          });
+
+          formData.set('photoUrl', blob.url);
+        }
+
+        // Do not send the image through the Server Action.
+        formData.delete('photo');
+
+        const result = await createReport(formData);
+
+        if (result.error) {
+          setError(result.error);
+        } else if (result.id) {
+          router.push(`/report/${result.id}`);
+        }
+      } catch (err) {
+        console.error('Report submission failed:', err);
+        setError('Unable to submit report. Please try again.');
       }
     });
   };
 
   return (
-    <section className="rounded-3 p-4" style={{ backgroundColor: '#fff', border: '1px solid #d9ded5' }}>
+    <section
+      className="rounded-3 p-4"
+      style={{
+        backgroundColor: '#fff',
+        border: '1px solid #d9ded5',
+      }}
+    >
       <div className="mb-3">
-        <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>Report Details</h2>
-        <p className="text-muted small mb-0">Describe the issue so facilities staff can find and fix it quickly.</p>
+        <h2
+          className="h4 fw-bold mb-1"
+          style={{ color: '#07382e' }}
+        >
+          Report Details
+        </h2>
+        <p className="text-muted small mb-0">
+          Describe the issue so facilities staff can find and fix it quickly.
+        </p>
       </div>
+
       <hr />
+
       {error && <Alert variant="danger">{error}</Alert>}
+
       <Form onSubmit={handleSubmit} encType="multipart/form-data">
         <Row className="g-3">
           <Col md={6}>
             <Form.Group controlId="report-title">
               <Form.Label>Title</Form.Label>
-              <Form.Control name="title" type="text" maxLength={100} required />
+              <Form.Control
+                name="title"
+                type="text"
+                maxLength={100}
+                required
+              />
             </Form.Group>
           </Col>
+
           <Col md={6}>
             <Form.Group controlId="report-building">
               <Form.Label>
@@ -66,7 +143,9 @@ const SubmitReportForm: React.FC = () => {
                   overlay={
                     <Popover id="building-info">
                       <Popover.Body>
-                        For outdoor issues, select the nearest campus building and specify the exact location in Location Details.
+                        For outdoor issues, select the nearest campus
+                        building and specify the exact location in
+                        Location Details.
                       </Popover.Body>
                     </Popover>
                   }
@@ -86,6 +165,7 @@ const SubmitReportForm: React.FC = () => {
                   </button>
                 </OverlayTrigger>
               </Form.Label>
+
               <Form.Control
                 type="text"
                 placeholder="Search campus buildings..."
@@ -99,11 +179,20 @@ const SubmitReportForm: React.FC = () => {
                 autoComplete="off"
                 required
               />
-              <input type="hidden" name="building" value={selectedBuilding} />
+
+              <input
+                type="hidden"
+                name="building"
+                value={selectedBuilding}
+              />
+
               {showBuildings && (
                 <div
                   className="border rounded bg-white mt-1"
-                  style={{ maxHeight: '200px', overflowY: 'auto' }}
+                  style={{
+                    maxHeight: '200px',
+                    overflowY: 'auto',
+                  }}
                 >
                   {filteredBuildings.length > 0 ? (
                     filteredBuildings.map((building) => (
@@ -121,12 +210,15 @@ const SubmitReportForm: React.FC = () => {
                       </button>
                     ))
                   ) : (
-                    <div className="p-2 text-muted">No matching buildings found.</div>
+                    <div className="p-2 text-muted">
+                      No matching buildings found.
+                    </div>
                   )}
                 </div>
               )}
             </Form.Group>
           </Col>
+
           <Col md={6}>
             <Form.Group controlId="report-location">
               <Form.Label>Location Details</Form.Label>
@@ -139,36 +231,65 @@ const SubmitReportForm: React.FC = () => {
               />
             </Form.Group>
           </Col>
+
           <Col md={6}>
             <Form.Group controlId="report-category">
               <Form.Label>Category</Form.Label>
-              <Form.Select name="category" defaultValue="" required>
-                <option value="" disabled>Choose a category</option>
+              <Form.Select
+                name="category"
+                defaultValue=""
+                required
+              >
+                <option value="" disabled>
+                  Choose a category
+                </option>
+
                 {categories.map((category) => (
-                  <option key={category} value={category}>{reportCategoryLabels[category]}</option>
+                  <option key={category} value={category}>
+                    {reportCategoryLabels[category]}
+                  </option>
                 ))}
               </Form.Select>
             </Form.Group>
           </Col>
+
           <Col md={6}>
             <Form.Group controlId="report-photo">
               <Form.Label>Photo (optional)</Form.Label>
-              <Form.Control name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
-              <Form.Text className="text-muted">JPEG, PNG, WebP or GIF, up to 5 MB.</Form.Text>
+              <Form.Control
+                name="photo"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+              />
+              <Form.Text className="text-muted">
+                JPEG, PNG, WebP or GIF, up to 5 MB.
+              </Form.Text>
             </Form.Group>
           </Col>
+
           <Col xs={12}>
             <Form.Group controlId="report-description">
               <Form.Label>Description</Form.Label>
-              <Form.Control name="description" as="textarea" rows={5} maxLength={1000} required />
+              <Form.Control
+                name="description"
+                as="textarea"
+                rows={5}
+                maxLength={1000}
+                required
+              />
             </Form.Group>
           </Col>
         </Row>
+
         <div className="d-flex justify-content-end mt-4">
-          <Button type="submit" variant="success" disabled={isPending}>
+          <Button
+            type="submit"
+            variant="success"
+            disabled={isPending}
+          >
             {isPending ? (
               <>
-                <Spinner animation="border" size="sm" /> SubmittingÃ¢â‚¬Â¦
+                <Spinner animation="border" size="sm" /> Submitting...
               </>
             ) : (
               'Submit Report'
