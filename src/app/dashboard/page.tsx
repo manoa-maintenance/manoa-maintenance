@@ -16,6 +16,7 @@ const DashboardPage = async () => {
   );
 
   const email = session?.user?.email || '';
+  const isAdmin = session?.user?.role === 'ADMIN';
 
   // Run both lookups at the same time; they don't depend on each other.
   const [submittedReports, favorites] = await Promise.all([
@@ -29,6 +30,32 @@ const DashboardPage = async () => {
       orderBy: { createdAt: 'desc' },
     }),
   ]);
+
+  // Only retrieve spam-reported posts for administrators.
+const spamReportedPosts = isAdmin
+  ? await prisma.maintenanceReport.findMany({
+    where: {
+      spamReports: {
+        some: {},
+      },
+    },
+    orderBy: [
+      {
+        spamReports: {
+          _count: 'desc',
+        },
+      },
+      {
+        createdAt: 'desc',
+      },
+    ],
+    include: {
+      _count: {
+        select: { spamReports: true },
+      },
+    },
+  })
+  : [];
 
   return (
     <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
@@ -174,6 +201,64 @@ const DashboardPage = async () => {
           )}
         </section>
 
+        {/* Admin: Posts Reported as Spam */}
+        {isAdmin && (
+          <section
+            className="rounded-3 p-4 mb-4"
+            style={{
+              backgroundColor: '#fff',
+              border: '1px solid #d9ded5',
+            }}
+          >
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+                  Posts Reported as Spam
+                </h2>
+                <p className="text-muted small mb-0">
+                  Review maintenance reports flagged as spam by users.
+                </p>
+              </div>
+ 
+              <Badge bg="danger">{spamReportedPosts.length}</Badge>
+            </div>
+ 
+            <hr />
+ 
+            {spamReportedPosts.length === 0 ? (
+              <div className="py-3">
+                <h3 className="h6 fw-bold mb-2">
+                  No spam reports yet
+                </h3>
+                <p className="text-muted small mb-0">
+                  Posts reported as spam by users will appear here.
+                </p>
+              </div>
+            ) : (
+              <Table hover responsive className="align-middle">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Spam Reports</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {spamReportedPosts.map(({ _count, ...report }) => (
+                    <ReportItem
+                      key={report.id}
+                      {...report}
+                      spamCount={_count.spamReports}
+                    />
+                  ))}
+                </tbody>
+              </Table>
+            )}
+          </section>
+        )}
         <section
           className="rounded-3 p-4"
           style={{
