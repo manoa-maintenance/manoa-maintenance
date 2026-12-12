@@ -1,0 +1,132 @@
+'use client';
+
+import { useState } from 'react';
+import { Alert, Button, Card, Form } from 'react-bootstrap';
+import { submitFeedback } from '@/lib/feedbackActions';
+
+export default function FeedbackForm() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!message.trim()) {
+      setError('Please enter your feedback.');
+      return;
+    }
+
+    setSubmitting(true);
+    setSuccess(false);
+    setError('');
+
+    try {
+      const result = await submitFeedback(name, email, message);
+
+      if (result.success) {
+        setSuccess(true);
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        setError(result.error || 'Unable to submit feedback. Please try again.');
+      }
+    } catch {
+      setError('Unable to submit feedback. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Card
+      className="border-0 shadow-sm mx-auto"
+      style={{ maxWidth: '800px', borderRadius: '12px' }}
+    >
+      <Card.Body className="p-4 p-md-5">
+        <h4 className="fw-bold mb-2" style={{ color: '#06382e' }}>
+          Help us improve our website.
+        </h4>
+
+        <p className="text-muted mb-4">
+          Your feedback will be be subject to review by our team. We will not share your name and email with third-parties.
+        </p>
+
+        {success && (
+          <Alert variant="success">
+            Thank you for your feedback! Your message has been submitted successfully.
+          </Alert>
+        )}
+
+        {error && <Alert variant="danger">{error}</Alert>}
+
+        <Form onSubmit={handleSubmit}>
+          <Form.Group className="mb-4" controlId="feedbackName">
+            <Form.Label className="fw-semibold">
+              Name <span className="text-muted fw-normal">(Optional)</span>
+            </Form.Label>
+            <Form.Control
+              type="text"
+              placeholder="Enter your name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              disabled={submitting}
+              maxLength={100}
+              size="lg"
+            />
+          </Form.Group>
+
+          <Form.Group className="mb-4" controlId="feedbackEmail">
+            <Form.Label className="fw-semibold">
+              Email Address <span className="text-muted fw-normal">(Optional)</span>
+            </Form.Label>
+            <Form.Control
+              type="email"
+              placeholder="Enter your email address"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              disabled={submitting}
+              size="lg"
+            />
+            <Form.Text className="text-muted">
+              Provide your email if you would like us to follow up.
+            </Form.Text>
+          </Form.Group>
+
+          <Form.Group className="mb-4" controlId="feedbackMessage">
+            <Form.Label className="fw-semibold">
+              Your Feedback <span className="text-danger">*</span>
+            </Form.Label>
+            <Form.Control
+              as="textarea"
+              rows={6}
+              placeholder="Tell us what you think about Manoa Maintenance..."
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              required
+              maxLength={2000}
+              disabled={submitting}
+              style={{ resize: 'vertical' }}
+            />
+            <Form.Text className="text-muted">
+              {message.length}/2000 characters
+            </Form.Text>
+          </Form.Group>
+
+          <Button
+            type="submit"
+            disabled={submitting || !message.trim()}
+            className="border-0 px-4 py-2 fw-semibold"
+            style={{ backgroundColor: '#06382e' }}
+          >
+            {submitting ? 'Submitting...' : 'Submit Feedback'}
+          </Button>
+        </Form>
+      </Card.Body>
+    </Card>
+  );
+}
