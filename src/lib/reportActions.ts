@@ -68,7 +68,13 @@ export async function createReport(formData: FormData): Promise<CreateReportResu
 
   if (photoUrlInput) {
     try {
-      const blob = await head(photoUrlInput);
+      const token = process.env.PUBLIC_BLOB_READ_WRITE_TOKEN;
+
+      if (!token) {
+        return { error: 'Public Blob storage is not configured.' };
+      }
+
+      const blob = await head(photoUrlInput, { token });
 
       if (!PHOTO_TYPES.includes(blob.contentType ?? '')) {
         return { error: 'Photo must be a JPEG, PNG, WebP or GIF image.' };
