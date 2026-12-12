@@ -65,6 +65,15 @@ const NavBar: React.FC = () => {
             >
               My Dashboard
             </Nav.Link>
+            <Nav.Link
+              as={Link}
+              id="feedback-nav"
+              href="/feedback"
+              active={pathName === '/feedback'}
+              className="mm-nav-link"
+            >
+              Feedback
+            </Nav.Link>
             {currentUser && role === 'ADMIN' && (
               <Nav.Link as={Link} id="admin-stuff-nav" href="/admin" active={pathName === '/admin'}>
                 Admin

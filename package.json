@@ -30,6 +30,7 @@
     "react-dom": "19.2.3",
     "react-hook-form": "^7.71.2",
     "react-leaflet": "^5.0.0",
+    "resend": "^6.44.0",
     "sweetalert": "^2.1.2",
     "sweetalert2": "^11.26.21",
     "ts-node": "^10.9.2",
