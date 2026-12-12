@@ -53,7 +53,20 @@ export default function FeedbackForm() {
         </h4>
 
         <p className="text-muted mb-4">
-          Your feedback will be be subject to review by our team. We will not share your name and email with third-parties.
+          Your feedback will be subject to review by our team and may be posted publicly on our{' '}
+          <a
+            href="https://manoa-maintenance.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: '#06382e',
+              textDecoration: 'underline',
+              fontWeight: 600,
+            }}
+          >
+            project page
+          </a>
+          . You may leave the Name and Email fields blank if you wish to remain anonymous.
         </p>
 
         {success && (
@@ -93,7 +106,7 @@ export default function FeedbackForm() {
               size="lg"
             />
             <Form.Text className="text-muted">
-              Provide your email if you would like us to follow up.
+               Providing your email allows us to follow up with you regarding your feedback.
             </Form.Text>
           </Form.Group>
 
@@ -104,7 +117,7 @@ export default function FeedbackForm() {
             <Form.Control
               as="textarea"
               rows={6}
-              placeholder="Tell us what you think about Manoa Maintenance..."
+              placeholder="Tell us what you think about Manoa Maintenance"
               value={message}
               onChange={(event) => setMessage(event.target.value)}
               required
