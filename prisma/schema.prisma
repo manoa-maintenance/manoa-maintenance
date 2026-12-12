@@ -25,6 +25,7 @@ model User {
   role      Role       @default(USER)
   favorites Favorite[]
   comments  Comment[]
+  spamReports SpamReport[]
 }
 
 enum ReportStatus {
@@ -55,6 +56,7 @@ model MaintenanceReport {
   createdAt   DateTime       @default(now())
   favorites   Favorite[]
   comments    Comment[]
+  spamReports SpamReport[]
 
   // Browse filters by category and status and sorts by date; Dashboard looks up by owner.
   @@index([createdAt])
@@ -88,4 +90,15 @@ model Comment {
 
   @@index([reportId])
   @@index([userId])
+}
+
+model SpamReport {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  reportId  Int
+  createdAt DateTime @default(now())
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  report MaintenanceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reportId])
 }

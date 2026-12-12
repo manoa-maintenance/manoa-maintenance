@@ -230,3 +230,41 @@ export async function deleteReport(reportId: number): Promise<void> {
   revalidatePath('/list');
   revalidatePath('/favorites');
 }
+
+/**
+ * Allows a signed-in user to report a maintenance report as spam.
+ * A user can only report each maintenance report once.
+ */
+export async function reportSpam(reportId: number): Promise<void> {
+  const session = await auth();
+  const email = session?.user?.email;
+
+  if (!email) {
+    throw new Error('You must be signed in to report spam.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('Account not found.');
+  }
+
+  await prisma.spamReport.upsert({
+    where: {
+      userId_reportId: {
+        userId: user.id,
+        reportId,
+      },
+    },
+    update: {},
+    create: {
+      userId: user.id,
+      reportId,
+    },
+  });
+
+  revalidatePath(`/report/${reportId}`);
+}
