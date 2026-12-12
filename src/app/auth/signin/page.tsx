@@ -1,8 +1,8 @@
-
 'use client';
 
+import { useState } from 'react';
 import { signIn } from 'next-auth/react';
-import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 import './signin.css';
 
 /**
@@ -24,18 +24,37 @@ const getSafeCallbackUrl = (): string => {
 
 /** The sign in page. */
 const SignIn = () => {
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    setError('');
+    setLoading(true);
 
     const formData = new FormData(e.currentTarget);
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
 
-    await signIn('credentials', {
-      callbackUrl: getSafeCallbackUrl(),
-      email,
-      password,
-    });
+    try {
+      const result = await signIn('credentials', {
+        redirect: false,
+        email,
+        password,
+      });
+
+      if (result?.error || !result?.ok) {
+        setError('Invalid email or password.');
+        return;
+      }
+
+      window.location.assign(getSafeCallbackUrl());
+    } catch {
+      setError('Unable to sign in. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -72,6 +91,12 @@ const SignIn = () => {
                   Sign in to your maintenance account.
                 </p>
 
+                {error && (
+                  <Alert variant="danger" role="alert">
+                    {error}
+                  </Alert>
+                )}
+
                 <Form method="post" onSubmit={handleSubmit}>
 
                   <Form.Group
@@ -107,8 +132,9 @@ const SignIn = () => {
                   <Button
                     type="submit"
                     className="signin-button"
+                    disabled={loading}
                   >
-                    Sign In
+                    {loading ? 'Signing In...' : 'Sign In'}
                   </Button>
 
                 </Form>
