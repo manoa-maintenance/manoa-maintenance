@@ -20,6 +20,27 @@ if (!fs.existsSync(SESSION_STORAGE_PATH)) {
 interface AuthFixtures {
   getUserPage: (email: string, password: string) => Promise<Page>;
 }
+
+/**
+ * Waits up to 5 seconds for a sign that the user is logged in.
+ * Returns true if the user button or "Sign out" button appears, false if not.
+ */
+async function isLoggedIn(page: Page, email: string): Promise<boolean> {
+  // The navbar button that shows the user's email
+  const userButton = page.getByRole('button', { name: email });
+
+  // The "Sign out" button
+  const signOutButton = page.getByRole('button', { name: /sign out/i });
+
+  // Wait for EITHER button to appear (unlike isVisible, this really waits)
+  return userButton
+    .or(signOutButton)
+    .first()
+    .waitFor({ state: 'visible', timeout: 5000 })
+    .then(() => true) // a button appeared, so we are logged in
+    .catch(() => false); // nothing appeared in 5 seconds, so we are not logged in
+}
+
 /**
  * Authenticate using the UI with robust waiting and error handling
  */
@@ -27,7 +48,7 @@ async function authenticateWithUI(
   page: Page,
   email: string,
   password: string,
-  sessionName: string
+  sessionName: string,
 ): Promise<void> {
   const sessionPath = path.join(SESSION_STORAGE_PATH, `${sessionName}.json`);
 
@@ -41,21 +62,16 @@ async function authenticateWithUI(
       await page.goto(BASE_URL);
       await page.waitForLoadState('networkidle');
 
-      // Check if we're authenticated by looking for a sign-out option or user email
-      const isAuthenticated = await Promise.race([
-        page.getByText(email).isVisible().then((visible) => visible),
-        page.getByRole('button', { name: email }).isVisible().then((visible) => visible),
-        page.getByText('Sign out').isVisible().then((visible) => visible),
-        page.getByRole('button', { name: 'Sign out' }).isVisible().then((visible) => visible),
-        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 3000)),
-      ]);
-
-      if (isAuthenticated) {
+      // Check if the saved session still works (now waits properly)
+      if (await isLoggedIn(page, email)) {
         console.log(`✓ Restored session for ${email}`);
         return;
       }
 
       console.log(`× Saved session for ${email} expired, re-authenticating...`);
+
+      // Remove the bad cookies before logging in again
+      await page.context().clearCookies();
     } catch (error) {
       console.log(`× Error restoring session: ${error}`);
     }
@@ -84,16 +100,15 @@ async function authenticateWithUI(
       await submitButton.click();
     }
 
-
     // Wait for a clear post-login indicator (user button or sign out button)
     const userButton = page.getByRole('button', { name: email });
     const signOutButton = page.getByRole('button', { name: /sign out/i });
     await Promise.any([
       expect(userButton).toBeVisible({ timeout: 10000 }),
-      expect(signOutButton).toBeVisible({ timeout: 10000 })
+      expect(signOutButton).toBeVisible({ timeout: 10000 }),
     ]);
 
-    // Save session for future tests
+    // Save session for future tests (only this browser + worker uses this file)
     const cookies = await page.context().cookies();
     fs.writeFileSync(sessionPath, JSON.stringify({ cookies }));
     console.log(`✓ Successfully authenticated ${email} and saved session`);
@@ -109,7 +124,7 @@ async function authenticateWithUI(
  */
 async function fillFormWithRetry(
   page: Page,
-  fields: Array<{ selector: string; value: string }>
+  fields: Array<{ selector: string; value: string }>,
 ): Promise<void> {
   for (const field of fields) {
     let attempts = 0;
@@ -136,12 +151,19 @@ async function fillFormWithRetry(
 
 // Create custom test with authenticated fixtures
 export const test = base.extend<AuthFixtures>({
-  getUserPage: async ({ browser }, fixtureCallback) => {
+  getUserPage: async ({ browser, browserName }, fixtureCallback, testInfo) => {
     const createUserPage = async (email: string, password: string) => {
       const context = await browser.newContext();
       const page = await context.newPage();
 
-      await authenticateWithUI(page, email, password, `session-${email}`);
+      // Which worker slot is running this test (0, 1, 2 or 3 with 4 workers)
+      const workerSlot = testInfo.parallelIndex;
+
+      // A session file name unique to this browser + worker + user,
+      // e.g. "session-webkit-2-john@foo.com"
+      const sessionName = `session-${browserName}-${workerSlot}-${email}`;
+
+      await authenticateWithUI(page, email, password, sessionName);
       return page;
     };
 
