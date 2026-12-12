@@ -15,9 +15,19 @@ export async function POST(request: Request): Promise<NextResponse> {
   try {
     const body = (await request.json()) as HandleUploadBody;
 
+    const token = process.env.PUBLIC_BLOB_READ_WRITE_TOKEN;
+
+    if (!token) {
+      return NextResponse.json(
+        { error: 'Public Blob storage is not configured.' },
+        { status: 500 },
+      );
+    }
+
     const response = await handleUpload({
       body,
       request,
+      token,
       onBeforeGenerateToken: async () => ({
         allowedContentTypes: [
           'image/jpeg',
