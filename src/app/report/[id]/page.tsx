@@ -10,6 +10,7 @@ import StatusSelect from '@/components/StatusSelect';
 import CommentsPanel, { CommentView } from '@/components/CommentsPanel';
 import { reportCategoryLabels, reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
 import DeleteReportButton from '@/components/DeleteReportButton';
+import ReportSpamButton from '@/components/ReportSpamButton';
 
 type ReportDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -37,7 +38,7 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
     notFound();
   }
 
-  const [favorite, related, rawComments] = await Promise.all([
+  const [favorite, related, rawComments, spamReport] = await Promise.all([
     email ? prisma.favorite.findFirst({ where: { reportId, user: { email } }, select: { id: true } }) : null,
     prisma.maintenanceReport.findMany({
       where: {
@@ -59,7 +60,14 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
       orderBy: { createdAt: 'asc' },
       select: { id: true, body: true, createdAt: true, user: { select: { email: true } } },
     }),
+     email
+    ? prisma.spamReport.findFirst({
+        where: { reportId, user: { email } },
+        select: { id: true },
+      })
+    : null,
   ]);
+
 
   // Only send the viewer booleans to the browser, never the authors' emails.
   const comments: CommentView[] = rawComments.map((comment) => {
@@ -163,6 +171,11 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
                 <FavoriteButton
                 reportId={report.id}
                 initiallyFavorited={favorite !== null}
+                />
+
+                <ReportSpamButton
+                  reportId={report.id}
+                  initiallyReported={spamReport !== null}
                 />
                 
                 {isAdmin && (
