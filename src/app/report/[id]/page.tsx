@@ -173,10 +173,12 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
                 initiallyFavorited={favorite !== null}
                 />
 
+                {session?.user?.role !== 'ADMIN' && (
                 <ReportSpamButton
                   reportId={report.id}
                   initiallyReported={spamReport !== null}
                 />
+                )}
                 
                 {isAdmin && (
                   <>

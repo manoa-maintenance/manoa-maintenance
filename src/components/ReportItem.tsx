@@ -11,6 +11,8 @@ type ReportItemProps = MaintenanceReport & {
   initiallyFavorited?: boolean;
   /** Replaces the status badge with an editable dropdown. */
   isAdmin?: boolean;
+  /** Adds a "Spam Reports" cell at the end of the row. Only the admin spam table sets this. */
+  spamCount?: number;
 };
 
 /** Renders a single row in the Browse and Favorites tables. Title links to the report details page. */
@@ -26,6 +28,7 @@ const ReportItem = ({
   showFavorite = false,
   initiallyFavorited = false,
   isAdmin = false,
+  spamCount,
 }: ReportItemProps) => (
   <tr>
     <td>
@@ -47,6 +50,13 @@ const ReportItem = ({
       )}
     </td>
     <td>{createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+    {spamCount !== undefined && (
+      <td>
+        <Badge bg="danger">
+          {spamCount} {spamCount === 1 ? 'Report' : 'Reports'}
+        </Badge>
+      </td>
+    )}
     {showFavorite && (
       <td className="text-center">
         <FavoriteButton reportId={id} initiallyFavorited={initiallyFavorited} compact />
