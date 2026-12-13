@@ -1,81 +1,68 @@
-import { test, expect } from './auth-utils';
+import { test } from './auth-utils';
+import { AdminPages } from './page-objects/AdminPages';
 
-const BASE_URL = process.env.PLAYWRIGHT_TEST_BASE_URL || 'http://localhost:3000';
-
+// Allow extra time for authentication and page navigation.
 test.slow();
 
-// Test that an administrator can access the Admin page
+// Test that an administrator can access the Admin page.
 test('admin can access the admin page', async ({ getUserPage }) => {
-  // Sign in using the administrator account
+  // Sign in using the administrator account.
   const page = await getUserPage('admin@foo.com', 'changeme');
 
-  // Open the home page
-  await page.goto(BASE_URL);
+  try {
+    const adminPages = new AdminPages(page);
 
-  // Verify that the administrator is signed in
-  await expect(
-    page.getByRole('button', { name: 'admin@foo.com' }),
-  ).toBeVisible();
+    // Open the home page.
+    await adminPages.goto();
 
-  // Verify that the Admin navigation link is available
-  await expect(page.locator('#admin-stuff-nav')).toBeVisible();
+    // Verify that the administrator is signed in.
+    await adminPages.verifySignedIn('admin@foo.com');
 
-  // Navigate to the Admin page
-  await page.locator('#admin-stuff-nav').click();
+    // Verify that the Admin navigation link is visible.
+    await adminPages.verifyAdminLinkVisible();
 
-  // Verify that the correct page is displayed
-  await expect(page).toHaveURL(/\/admin\/?$/);
-
-  // Verify that the User Management heading is displayed
-  await expect(
-    page.getByRole('heading', { name: 'User Management' }),
-  ).toBeVisible();
-
-  // Close the browser context
-  await page.context().close();
+    // Navigate to the Admin page and verify its heading.
+    await adminPages.navigateToAdmin();
+  } finally {
+    // Close the browser context after testing.
+    await page.context().close();
+  }
 });
 
-// Test that administrators can view registered users
+// Test that administrators can view registered users.
 test('admin can view registered users', async ({ getUserPage }) => {
-  // Sign in using the administrator account
+  // Sign in using the administrator account.
   const page = await getUserPage('admin@foo.com', 'changeme');
 
-  // Open the Admin page
-  await page.goto(`${BASE_URL}/admin`);
+  try {
+    const adminPages = new AdminPages(page);
 
-  // Verify that the Users table is displayed
-  await expect(
-    page.getByRole('columnheader', { name: 'Email' }),
-  ).toBeVisible();
+    // Open the Admin page.
+    await adminPages.gotoAdmin();
 
-  await expect(
-    page.getByRole('columnheader', { name: 'Role' }),
-  ).toBeVisible();
-
-  // Verify that registered users are listed
-  await expect(page.getByRole('cell', { name: 'admin@foo.com' })).toBeVisible();
-  await expect(page.getByRole('cell', { name: 'john@foo.com' })).toBeVisible();
-
-  // Verify that the old inventory table is removed
-  await expect(
-    page.getByRole('heading', { name: 'List Stuff Admin' }),
-  ).toHaveCount(0);
-
-  // Close the browser context
-  await page.context().close();
+    // Verify that the registered users table is displayed.
+    await adminPages.verifyUsersTable();
+  } finally {
+    // Close the browser context after testing.
+    await page.context().close();
+  }
 });
 
-// Test that regular users cannot see the Admin navigation link
+// Test that regular users cannot see the Admin navigation link.
 test('regular users cannot see the admin navigation link', async ({ getUserPage }) => {
-  // Sign in using a regular user account
+  // Sign in using a regular user account.
   const page = await getUserPage('john@foo.com', 'changeme');
 
-  // Open the home page
-  await page.goto(BASE_URL);
+  try {
+    const adminPages = new AdminPages(page);
 
-  // Verify that the Admin navigation link is not displayed
-  await expect(page.locator('#admin-stuff-nav')).toHaveCount(0);
+    // Open the home page.
+    await adminPages.goto();
 
-  // Close the browser context
-  await page.context().close();
+    // Verify that the Admin navigation link is hidden.
+    await adminPages.verifyAdminLinkHidden();
+  } finally {
+    // Close the browser context after testing.
+    await page.context().close();
+  }
 });
