@@ -10,10 +10,12 @@ export default async function MapPage({ searchParams }: MapPageProps) {
   const { report } = await searchParams;
   const selectedReportId = report ? Number(report) : null;
 
+  // Only retrieve reports with coordinates that are not resolved.
   const reports = await prisma.maintenanceReport.findMany({
     where: {
       latitude: { not: null },
       longitude: { not: null },
+      status: { not: 'RESOLVED' },
     },
     select: {
       id: true,
@@ -24,6 +26,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
     },
   });
 
+  // Prepare the unresolved reports for the Campus Map.
   const mapReports = reports.map((report) => ({
     id: report.id,
     title: report.title,
@@ -59,7 +62,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
           </h1>
 
           <p className="mb-0" style={{ color: '#d1dfd9' }}>
-            Easily visualize where reports are located across campus.
+            Easily visualize where unresolved reports are located across campus.
           </p>
         </Container>
       </div>
