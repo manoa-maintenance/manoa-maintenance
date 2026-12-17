@@ -7,7 +7,7 @@ const FEEDBACK_PAUSED = true;
 
 export async function submitFeedback(name: string, email: string, message: string) {
   if (FEEDBACK_PAUSED) {
-    return { success: false, error: 'We are currently not accepting any more feedback.' };
+    return { success: false, error: 'We are currently not accepting any more feedback right now.' };
   }
 
   const trimmedName = name.trim();
@@ -64,4 +64,5 @@ export async function submitFeedback(name: string, email: string, message: strin
     console.error('Feedback submission error:', error);
     return { success: false, error: 'Unable to send feedback. Please try again.' };
   }
+  
 }
