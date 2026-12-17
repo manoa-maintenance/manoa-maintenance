@@ -1,5 +1,4 @@
 import { Container } from 'react-bootstrap';
-import FeedbackForm from '@/components/FeedbackForm';
 
 const FeedbackPage = () => (
   <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
@@ -11,31 +10,16 @@ const FeedbackPage = () => (
       }}
     >
       <Container>
-        <div
-          style={{
-            fontSize: '12px',
-            letterSpacing: '2px',
-            fontWeight: 600,
-            color: '#e8df99',
-            marginBottom: '12px',
-          }}
-        >
-          MANOA MAINTENANCE / FEEDBACK
-        </div>
-
         <h1 className="fw-bold mb-2" style={{ fontSize: '42px' }}>
-          Any Feedback?
+          Feedback
         </h1>
-
-        <p className="mb-0" style={{ color: '#d1dfd9' }}>
-          We are actively looking for feedback from UH community members.
-          Please share your experience and any suggestions for the team below.
-        </p>
       </Container>
     </div>
 
-    <Container className="py-5">
-      <FeedbackForm />
+    <Container className="py-5 text-center">
+      <p className="fs-4" style={{ color: '#06382e' }}>
+        We are currently not accepting any more feedback. Thank you for your interest!
+      </p>
     </Container>
   </main>
 );
