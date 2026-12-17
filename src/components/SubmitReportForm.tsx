@@ -133,6 +133,14 @@ const SubmitReportForm: React.FC = () => {
           </Col>
 
           <Col md={6}>
+            <div
+              onBlur={(event) => {
+                // Close the list when focus moves outside the building field.
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setShowBuildings(false);
+                }
+              }}
+            >
             <Form.Group controlId="report-building">
               <Form.Label>
                 Campus Building{' '}
@@ -176,6 +184,11 @@ const SubmitReportForm: React.FC = () => {
                   setShowBuildings(true);
                 }}
                 onFocus={() => setShowBuildings(true)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') {
+                    setShowBuildings(false);
+                  }
+                }}
                 autoComplete="off"
                 required
               />
@@ -193,6 +206,9 @@ const SubmitReportForm: React.FC = () => {
                     maxHeight: '200px',
                     overflowY: 'auto',
                   }}
+                  // Keep focus in the search box so the click reaches the item
+                  // (Safari does not focus buttons on click, which would close the list first).
+                  onMouseDown={(event) => event.preventDefault()}
                 >
                   {filteredBuildings.length > 0 ? (
                     filteredBuildings.map((building) => (
@@ -217,6 +233,7 @@ const SubmitReportForm: React.FC = () => {
                 </div>
               )}
             </Form.Group>
+            </div>
           </Col>
 
           <Col md={6}>
