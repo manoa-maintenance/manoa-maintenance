@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { Alert, Button, Card, Form } from 'react-bootstrap';
 import { submitFeedback } from '@/lib/feedbackActions';
 
+/** Set to false to accept feedback again. */
+const FEEDBACK_PAUSED = true;
+
 export default function FeedbackForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -69,6 +72,10 @@ export default function FeedbackForm() {
           . You may leave the Name and Email fields blank if you wish to remain anonymous.
         </p>
 
+        <Alert variant="info">
+          We are currently not accepting any more feedback. Thank you for your interest!
+        </Alert>
+
         {success && (
           <Alert variant="success">
             Thank you for your feedback! Your message has been submitted successfully.
@@ -77,6 +84,7 @@ export default function FeedbackForm() {
 
         {error && <Alert variant="danger">{error}</Alert>}
 
+        <fieldset disabled={FEEDBACK_PAUSED}>
         <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-4" controlId="feedbackName">
             <Form.Label className="fw-semibold">
@@ -139,6 +147,7 @@ export default function FeedbackForm() {
             {submitting ? 'Submitting...' : 'Submit Feedback'}
           </Button>
         </Form>
+        </fieldset>
       </Card.Body>
     </Card>
   );

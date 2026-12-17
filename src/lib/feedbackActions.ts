@@ -2,7 +2,14 @@
 
 import { Resend } from 'resend';
 
+/** Set to false to accept feedback again. Keep in sync with FeedbackForm. */
+const FEEDBACK_PAUSED = true;
+
 export async function submitFeedback(name: string, email: string, message: string) {
+  if (FEEDBACK_PAUSED) {
+    return { success: false, error: 'We are currently not accepting any more feedback.' };
+  }
+
   const trimmedName = name.trim();
   const trimmedEmail = email.trim();
   const trimmedMessage = message.trim();
