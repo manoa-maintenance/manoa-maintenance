@@ -94,7 +94,7 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
         <section
           className="mm-card mm-section rounded-3 p-4 mb-4"
           style={{
-            backgroundColor: '#fff',
+            backgroundColor: 'var(--mm-card)',
             border: '1px solid var(--mm-border)',
           }}
         >
@@ -124,7 +124,7 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
         <section
           className="mm-card mm-section rounded-3 p-4"
           style={{
-            backgroundColor: '#fff',
+            backgroundColor: 'var(--mm-card)',
             border: '1px solid var(--mm-border)',
           }}
         >

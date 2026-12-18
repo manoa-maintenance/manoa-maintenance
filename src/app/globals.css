@@ -12,11 +12,30 @@
   --mm-border: #d9ded5;
   --mm-shadow: 0 1px 2px rgba(2, 40, 30, 0.06), 0 4px 12px rgba(2, 40, 30, 0.08);
   --mm-shadow-hover: 0 2px 4px rgba(2, 40, 30, 0.08), 0 10px 24px rgba(2, 40, 30, 0.14);
+  --mm-row-hover: #eef5f1;
+  --mm-icon-bg: #e9f0eb;
+  --mm-section-bg: #f1f5f2;
+}
+
+/* Dark mode, turned on by the toggle in the navigation bar */
+[data-bs-theme='dark'] {
+  --mm-primary: #3fb27f;
+  --mm-secondary: #2fa572;
+  --mm-background: #0f1714;
+  --mm-card: #18221e;
+  --mm-text: #e6ece9;
+  --mm-border: #2c3a34;
+  --mm-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --mm-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --mm-row-hover: #1e2b26;
+  --mm-icon-bg: #22332c;
+  --mm-section-bg: #131d19;
 }
 
 /* Shared site look: cards with soft shadows and rounded corners */
 .mm-card {
   background: var(--mm-card);
+  color: var(--mm-text);
   border: 1px solid var(--mm-border);
   border-radius: 14px;
   box-shadow: var(--mm-shadow);
@@ -38,7 +57,7 @@
 }
 
 .mm-table-hover tbody tr:hover {
-  background-color: #eef5f1;
+  background-color: var(--mm-row-hover);
   box-shadow: inset 4px 0 0 var(--mm-secondary);
 }
 
@@ -132,7 +151,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 0.5rem;
-  background: #e9f0eb;
+  background: var(--mm-icon-bg);
   color: var(--mm-primary);
   margin-right: 0.5rem;
   vertical-align: middle;

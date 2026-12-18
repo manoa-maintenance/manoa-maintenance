@@ -25,7 +25,7 @@ interface CommentsPanelProps {
 }
 
 const panelStyle = {
-  backgroundColor: '#fff',
+  backgroundColor: 'var(--mm-card)',
   border: '1px solid var(--mm-border)',
 };
 

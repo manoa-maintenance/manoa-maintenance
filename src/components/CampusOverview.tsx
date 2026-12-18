@@ -16,7 +16,7 @@ type StatCardProps = {
 };
 
 const StatCard = ({ label, value, color, icon }: StatCardProps) => (
-  <div className="mm-card mm-card-hover rounded-3 p-3 h-100" style={{ backgroundColor: '#fff', border: '1px solid var(--mm-border)' }}>
+  <div className="mm-card mm-card-hover rounded-3 p-3 h-100" style={{ backgroundColor: 'var(--mm-card)', border: '1px solid var(--mm-border)' }}>
     <div className="d-flex justify-content-between align-items-center mb-2">
       <span className="text-muted">{label}</span>
       {icon}
@@ -32,7 +32,7 @@ const CampusOverview = ({ total, pending, inProgress, resolved }: CampusCounts) 
   const resolutionRate = total > 0 ? Math.round((resolved / total) * 100) : 0;
 
   return (
-    <section className="mm-card mm-section rounded-3 p-4 mb-4" style={{ backgroundColor: '#f1f5f2', border: '1px solid var(--mm-border)' }}>
+    <section className="mm-card mm-section rounded-3 p-4 mb-4" style={{ backgroundColor: 'var(--mm-section-bg)', border: '1px solid var(--mm-border)' }}>
       <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
         Campus Maintenance Overview
       </h2>

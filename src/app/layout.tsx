@@ -36,7 +36,15 @@ export default function RootLayout({
 }>) {
   const classString = `${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} wrapper`;
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Applies the saved light/dark choice before the page paints, so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('mm-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark')}}catch(e){}",
+          }}
+        />
+      </head>
       {/* Browser extensions often add classes to <body> before React loads; that isn't an app bug. */}
       <body className={classString} suppressHydrationWarning>
        <Providers>

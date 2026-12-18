@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import { BoxArrowRight, Lock, Tools } from 'react-bootstrap-icons';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
@@ -82,6 +83,7 @@ const NavBar: React.FC = () => {
           </Nav>
 
           <Nav className="align-items-lg-center gap-4">
+            <ThemeToggle />
             {status === 'loading' ? null : session ? (
               <>
                 <NavDropdown

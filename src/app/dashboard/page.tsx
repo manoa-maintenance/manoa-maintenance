@@ -95,7 +95,7 @@ const spamReportedPosts = isAdmin
             <div
               className="mm-card rounded-3 p-4 h-100"
               style={{
-                backgroundColor: '#fff',
+                backgroundColor: 'var(--mm-card)',
                 border: '1px solid var(--mm-border)',
               }}
             >
@@ -138,7 +138,7 @@ const spamReportedPosts = isAdmin
         <section
           className="mm-card rounded-3 p-4 mb-4"
           style={{
-            backgroundColor: '#fff',
+            backgroundColor: 'var(--mm-card)',
             border: '1px solid var(--mm-border)',
           }}
         >
@@ -206,7 +206,7 @@ const spamReportedPosts = isAdmin
           <section
             className="mm-card rounded-3 p-4 mb-4"
             style={{
-              backgroundColor: '#fff',
+              backgroundColor: 'var(--mm-card)',
               border: '1px solid var(--mm-border)',
             }}
           >
@@ -262,7 +262,7 @@ const spamReportedPosts = isAdmin
         <section
           className="mm-card rounded-3 p-4"
           style={{
-            backgroundColor: '#fff',
+            backgroundColor: 'var(--mm-card)',
             border: '1px solid var(--mm-border)',
           }}
         >

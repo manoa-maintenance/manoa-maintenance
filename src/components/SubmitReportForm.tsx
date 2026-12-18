@@ -98,7 +98,7 @@ const SubmitReportForm: React.FC = () => {
     <section
       className="mm-card rounded-3 p-4"
       style={{
-        backgroundColor: '#fff',
+        backgroundColor: 'var(--mm-card)',
         border: '1px solid var(--mm-border)',
       }}
     >
