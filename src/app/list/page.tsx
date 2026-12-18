@@ -38,6 +38,11 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
         where: { user: { email: email ?? '' } },
         select: { reportId: true },
       },
+      upvotes: {
+        where: { user: { email: email ?? '' } },
+        select: { reportId: true },
+      },
+      _count: { select: { upvotes: true } },
     },
   });
   const favoritedIds = new Set(rows.filter((row) => row.favorites.length > 0).map((row) => row.id));
@@ -168,6 +173,7 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
                   <th>Location</th>
                   <th>Status</th>
                   <th>Submitted</th>
+                  <th className="text-center">Upvotes</th>
                   <th className="text-center">Favorite</th>
                 </tr>
               </thead>
@@ -177,6 +183,9 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
                     key={report.id}
                     {...report}
                     showFavorite
+                    showUpvote
+                    upvoteCount={report._count.upvotes}
+                    initiallyUpvoted={report.upvotes.length > 0}
                     initiallyFavorited={favoritedIds.has(report.id)}
                     isAdmin={isAdmin}
                   />

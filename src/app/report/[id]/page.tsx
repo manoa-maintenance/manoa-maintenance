@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, GeoAlt } from 'react-bootstrap-icons';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
 import FavoriteButton from '@/components/FavoriteButton';
+import UpvoteButton from '@/components/UpvoteButton';
 import StatusSelect from '@/components/StatusSelect';
 import CommentsPanel, { CommentView } from '@/components/CommentsPanel';
 import { reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
@@ -38,6 +39,11 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
   if (!report) {
     notFound();
   }
+
+  const [upvoteCount, myUpvote] = await Promise.all([
+    prisma.upvote.count({ where: { reportId } }),
+    email ? prisma.upvote.findFirst({ where: { reportId, user: { email } }, select: { id: true } }) : null,
+  ]);
 
   const [favorite, related, rawComments, spamReport] = await Promise.all([
     email ? prisma.favorite.findFirst({ where: { reportId, user: { email } }, select: { id: true } }) : null,
@@ -169,6 +175,11 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
               <p style={{ whiteSpace: 'pre-line' }}>{report.description}</p>
 
               <div className="d-flex flex-wrap align-items-start gap-3 pt-3 border-top">
+                <UpvoteButton
+                  reportId={report.id}
+                  initialCount={upvoteCount}
+                  initiallyUpvoted={myUpvote !== null}
+                />
                 <FavoriteButton
                 reportId={report.id}
                 initiallyFavorited={favorite !== null}

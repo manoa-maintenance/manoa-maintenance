@@ -26,6 +26,7 @@ model User {
   favorites Favorite[]
   comments  Comment[]
   spamReports SpamReport[]
+  upvotes     Upvote[]
 }
 
 enum ReportStatus {
@@ -57,6 +58,7 @@ model MaintenanceReport {
   favorites   Favorite[]
   comments    Comment[]
   spamReports SpamReport[]
+  upvotes     Upvote[]
 
   // Browse filters by category and status and sorts by date; Dashboard looks up by owner.
   @@index([createdAt])
@@ -101,4 +103,17 @@ model SpamReport {
   report MaintenanceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
   @@unique([userId, reportId])
+}
+
+// A user saying they have experienced the same problem. One per user per report.
+model Upvote {
+  id        Int               @id @default(autoincrement())
+  userId    Int
+  reportId  Int
+  createdAt DateTime          @default(now())
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  report    MaintenanceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reportId])
+  @@index([reportId])
 }

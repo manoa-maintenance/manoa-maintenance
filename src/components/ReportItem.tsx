@@ -5,6 +5,7 @@ import FavoriteButton from '@/components/FavoriteButton';
 import StatusSelect from '@/components/StatusSelect';
 import { reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
 import CategoryIcon from '@/components/CategoryIcon';
+import UpvoteButton from '@/components/UpvoteButton';
 
 type ReportItemProps = MaintenanceReport & {
   /** Adds a star cell at the end of the row. Only the Browse table turns this on. */
@@ -14,6 +15,10 @@ type ReportItemProps = MaintenanceReport & {
   isAdmin?: boolean;
   /** Adds a "Spam Reports" cell at the end of the row. Only the admin spam table sets this. */
   spamCount?: number;
+  /** Adds an "upvotes" cell before the favorite star. Only the Browse table sets this. */
+  showUpvote?: boolean;
+  upvoteCount?: number;
+  initiallyUpvoted?: boolean;
 };
 
 /** Renders a single row in the Browse and Favorites tables. Title links to the report details page. */
@@ -30,6 +35,9 @@ const ReportItem = ({
   initiallyFavorited = false,
   isAdmin = false,
   spamCount,
+  showUpvote = false,
+  upvoteCount = 0,
+  initiallyUpvoted = false,
 }: ReportItemProps) => (
   <tr>
     <td>
@@ -56,6 +64,11 @@ const ReportItem = ({
         <Badge bg="danger">
           {spamCount} {spamCount === 1 ? 'Report' : 'Reports'}
         </Badge>
+      </td>
+    )}
+    {showUpvote && (
+      <td className="text-center">
+        <UpvoteButton reportId={id} initialCount={upvoteCount} initiallyUpvoted={initiallyUpvoted} compact />
       </td>
     )}
     {showFavorite && (

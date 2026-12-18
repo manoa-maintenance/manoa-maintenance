@@ -351,3 +351,44 @@ export async function reportSpam(reportId: number): Promise<void> {
 
   revalidatePath(`/report/${reportId}`);
 }
+
+/**
+ * Adds the signed-in user's upvote to a report, or removes it if already upvoted.
+ * Returns the new upvoted state and the total number of upvotes.
+ */
+export async function toggleUpvote(
+  reportId: number,
+): Promise<{ upvoted: boolean; count: number }> {
+  const session = await auth();
+  const email = session?.user?.email;
+
+  if (!email) {
+    throw new Error('You must be signed in to upvote a report.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('No account found for this session.');
+  }
+
+  const existing = await prisma.upvote.findUnique({
+    where: { userId_reportId: { userId: user.id, reportId } },
+  });
+
+  if (existing) {
+    await prisma.upvote.delete({ where: { id: existing.id } });
+  } else {
+    await prisma.upvote.create({ data: { userId: user.id, reportId } });
+  }
+
+  const count = await prisma.upvote.count({ where: { reportId } });
+
+  revalidatePath('/list');
+  revalidatePath(`/report/${reportId}`);
+
+  return { upvoted: !existing, count };
+}
