@@ -58,10 +58,10 @@ const spamReportedPosts = isAdmin
   : [];
 
   return (
-    <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
+    <main style={{ backgroundColor: 'var(--mm-background)', minHeight: '100vh' }}>
       <div
         style={{
-          backgroundColor: '#06382e',
+          backgroundColor: 'var(--mm-primary)',
           color: '#fff',
           padding: '48px 0',
         }}
@@ -93,10 +93,10 @@ const spamReportedPosts = isAdmin
         <Row className="g-4 mb-5">
           <Col md={6}>
             <div
-              className="rounded-3 p-4 h-100"
+              className="mm-card rounded-3 p-4 h-100"
               style={{
                 backgroundColor: '#fff',
-                border: '1px solid #d9ded5',
+                border: '1px solid var(--mm-border)',
               }}
             >
               <ClipboardCheck size={27} color="#146a4a" />
@@ -116,7 +116,7 @@ const spamReportedPosts = isAdmin
 
           <Col md={6}>
             <div
-              className="rounded-3 p-4 h-100"
+              className="mm-card rounded-3 p-4 h-100"
               style={{ backgroundColor: '#eae4b1' }}
             >
               <Star size={27} color="#725d16" />
@@ -136,15 +136,15 @@ const spamReportedPosts = isAdmin
         </Row>
 
         <section
-          className="rounded-3 p-4 mb-4"
+          className="mm-card rounded-3 p-4 mb-4"
           style={{
             backgroundColor: '#fff',
-            border: '1px solid #d9ded5',
+            border: '1px solid var(--mm-border)',
           }}
         >
           <div className="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+              <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
                 My Submitted Reports
               </h2>
               <p className="text-muted small mb-0">
@@ -160,7 +160,7 @@ const spamReportedPosts = isAdmin
           {submittedReports.length === 0 ? (
             <div className="d-flex align-items-start gap-3 py-3">
               <div
-                className="rounded-3 p-3"
+                className="mm-card rounded-3 p-3"
                 style={{ backgroundColor: '#e9f0eb' }}
               >
                 <PlusCircle size={28} color="#146a4a" />
@@ -204,15 +204,15 @@ const spamReportedPosts = isAdmin
         {/* Admin: Posts Reported as Spam */}
         {isAdmin && (
           <section
-            className="rounded-3 p-4 mb-4"
+            className="mm-card rounded-3 p-4 mb-4"
             style={{
               backgroundColor: '#fff',
-              border: '1px solid #d9ded5',
+              border: '1px solid var(--mm-border)',
             }}
           >
             <div className="d-flex justify-content-between align-items-center mb-3">
               <div>
-                <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+                <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
                   Posts Reported as Spam
                 </h2>
                 <p className="text-muted small mb-0">
@@ -260,15 +260,15 @@ const spamReportedPosts = isAdmin
           </section>
         )}
         <section
-          className="rounded-3 p-4"
+          className="mm-card rounded-3 p-4"
           style={{
             backgroundColor: '#fff',
-            border: '1px solid #d9ded5',
+            border: '1px solid var(--mm-border)',
           }}
         >
           <div className="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+              <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
                 My Favorited Reports
               </h2>
               <p className="text-muted small mb-0">
@@ -284,7 +284,7 @@ const spamReportedPosts = isAdmin
           {favorites.length === 0 ? (
             <div className="d-flex align-items-start gap-3 py-3">
               <div
-                className="rounded-3 p-3"
+                className="mm-card rounded-3 p-3"
                 style={{ backgroundColor: '#f3efd4' }}
               >
                 <Star size={28} color="#937c24" />

@@ -51,7 +51,7 @@ export default function FeedbackForm() {
       style={{ maxWidth: '800px', borderRadius: '12px' }}
     >
       <Card.Body className="p-4 p-md-5">
-        <h4 className="fw-bold mb-2" style={{ color: '#06382e' }}>
+        <h4 className="fw-bold mb-2" style={{ color: 'var(--mm-primary)' }}>
           Help us improve our website.
         </h4>
 
@@ -62,7 +62,7 @@ export default function FeedbackForm() {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              color: '#06382e',
+              color: 'var(--mm-primary)',
               textDecoration: 'underline',
               fontWeight: 600,
             }}
@@ -142,7 +142,7 @@ export default function FeedbackForm() {
             type="submit"
             disabled={submitting || !message.trim()}
             className="border-0 px-4 py-2 fw-semibold"
-            style={{ backgroundColor: '#06382e' }}
+            style={{ backgroundColor: 'var(--mm-primary)' }}
           >
             {submitting ? 'Submitting...' : 'Submit Feedback'}
           </Button>

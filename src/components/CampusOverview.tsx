@@ -16,7 +16,7 @@ type StatCardProps = {
 };
 
 const StatCard = ({ label, value, color, icon }: StatCardProps) => (
-  <div className="rounded-3 p-3 h-100" style={{ backgroundColor: '#fff', border: '1px solid #d9ded5' }}>
+  <div className="mm-card mm-card-hover rounded-3 p-3 h-100" style={{ backgroundColor: '#fff', border: '1px solid var(--mm-border)' }}>
     <div className="d-flex justify-content-between align-items-center mb-2">
       <span className="text-muted">{label}</span>
       {icon}
@@ -32,8 +32,8 @@ const CampusOverview = ({ total, pending, inProgress, resolved }: CampusCounts) 
   const resolutionRate = total > 0 ? Math.round((resolved / total) * 100) : 0;
 
   return (
-    <section className="rounded-3 p-4 mb-4" style={{ backgroundColor: '#f1f5f2', border: '1px solid #d9ded5' }}>
-      <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+    <section className="mm-card mm-section rounded-3 p-4 mb-4" style={{ backgroundColor: '#f1f5f2', border: '1px solid var(--mm-border)' }}>
+      <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
         Campus Maintenance Overview
       </h2>
       <p className="text-muted small mb-3">Keeping our campus clean, safe, and functional.</p>
@@ -54,8 +54,8 @@ const CampusOverview = ({ total, pending, inProgress, resolved }: CampusCounts) 
       </div>
 
       <div className="d-flex justify-content-between align-items-center mt-4 mb-2">
-        <span className="fw-semibold" style={{ color: '#07382e' }}>Campus resolution rate</span>
-        <span className="fw-bold" style={{ color: '#07382e' }}>{resolutionRate}%</span>
+        <span className="fw-semibold" style={{ color: 'var(--mm-primary)' }}>Campus resolution rate</span>
+        <span className="fw-bold" style={{ color: 'var(--mm-primary)' }}>{resolutionRate}%</span>
       </div>
       <ProgressBar now={resolutionRate} variant="success" style={{ height: '8px' }} aria-label="Campus resolution rate" />
     </section>

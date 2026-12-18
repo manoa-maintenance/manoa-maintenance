@@ -26,7 +26,7 @@ interface CommentsPanelProps {
 
 const panelStyle = {
   backgroundColor: '#fff',
-  border: '1px solid #d9ded5',
+  border: '1px solid var(--mm-border)',
 };
 
 /** Anonymous comment thread on a report. Signed-in users can comment and delete what they're allowed to. */
@@ -59,10 +59,10 @@ const CommentsPanel = ({ reportId, signedIn, comments, callbackUrl }: CommentsPa
   };
 
   return (
-    <section className="rounded-3 p-4 mt-4" style={panelStyle}>
+    <section className="mm-card rounded-3 p-4 mt-4" style={panelStyle}>
       <div className="d-flex justify-content-between align-items-center mb-3">
         <div>
-          <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+          <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
             Comments
           </h2>
           <p className="text-muted small mb-0">Comments are posted anonymously.</p>
@@ -77,7 +77,7 @@ const CommentsPanel = ({ reportId, signedIn, comments, callbackUrl }: CommentsPa
 
       {comments.length === 0 ? (
         <div className="d-flex align-items-start gap-3 py-3">
-          <div className="rounded-3 p-3" style={{ backgroundColor: '#e9f0eb' }}>
+          <div className="mm-card rounded-3 p-3" style={{ backgroundColor: '#e9f0eb' }}>
             <ChatSquareText size={28} color="#146a4a" />
           </div>
           <div>
@@ -88,10 +88,10 @@ const CommentsPanel = ({ reportId, signedIn, comments, callbackUrl }: CommentsPa
       ) : (
         <div className="d-flex flex-column gap-3 mb-4">
           {comments.map((comment) => (
-            <div key={comment.id} className="rounded-3 p-3" style={{ backgroundColor: '#f6f6f0' }}>
+            <div key={comment.id} className="mm-card rounded-3 p-3" style={{ backgroundColor: 'var(--mm-background)' }}>
               <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
                 <div className="small text-muted">
-                  <span className="fw-semibold" style={{ color: '#07382e' }}>
+                  <span className="fw-semibold" style={{ color: 'var(--mm-primary)' }}>
                     {comment.isOwn ? 'You' : 'Anonymous'}
                   </span>{' '}
                   · {comment.createdLabel}

@@ -12,10 +12,10 @@ const SubmitPage = async () => {
     } | null,
   );
   return (
-    <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
+    <main style={{ backgroundColor: 'var(--mm-background)', minHeight: '100vh' }}>
       <div
         style={{
-          backgroundColor: '#06382e',
+          backgroundColor: 'var(--mm-primary)',
           color: '#fff',
           padding: '48px 0',
         }}

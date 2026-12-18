@@ -8,7 +8,8 @@ import { auth } from '@/lib/auth';
 import FavoriteButton from '@/components/FavoriteButton';
 import StatusSelect from '@/components/StatusSelect';
 import CommentsPanel, { CommentView } from '@/components/CommentsPanel';
-import { reportCategoryLabels, reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
+import { reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
+import CategoryIcon from '@/components/CategoryIcon';
 import DeleteReportButton from '@/components/DeleteReportButton';
 import ReportSpamButton from '@/components/ReportSpamButton';
 
@@ -18,7 +19,7 @@ type ReportDetailsPageProps = {
 
 const panelStyle = {
   backgroundColor: '#fff',
-  border: '1px solid #d9ded5',
+  border: '1px solid var(--mm-border)',
 };
 
 /** Shows one maintenance report with favorite and admin actions, plus other reports at the same location. Public. */
@@ -86,10 +87,10 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
   });
 
   return (
-    <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
+    <main style={{ backgroundColor: 'var(--mm-background)', minHeight: '100vh' }}>
       <div
         style={{
-          backgroundColor: '#06382e',
+          backgroundColor: 'var(--mm-primary)',
           color: '#fff',
           padding: '48px 0',
         }}
@@ -124,10 +125,10 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
 
         <Row className="g-4">
           <Col lg={8}>
-            <section className="rounded-3 p-4" style={panelStyle}>
+            <section className="mm-card rounded-3 p-4" style={panelStyle}>
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                  <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+                  <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
                     Report Details
                   </h2>
                   <p className="text-muted small mb-0">What was reported and where it stands.</p>
@@ -144,7 +145,7 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
                 <dt className="col-sm-3 text-muted fw-normal">Location</dt>
                 <dd className="col-sm-9 fw-semibold">{report.location}</dd>
                 <dt className="col-sm-3 text-muted fw-normal">Category</dt>
-                <dd className="col-sm-9 fw-semibold">{reportCategoryLabels[report.category]}</dd>
+                <dd className="col-sm-9 fw-semibold"><CategoryIcon category={report.category} /></dd>
                 <dt className="col-sm-3 text-muted fw-normal">Submitted</dt>
                 <dd className="col-sm-9 fw-semibold">
                   {report.createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -162,7 +163,7 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
                 />
               )}
 
-              <h3 className="h6 fw-bold mb-2" style={{ color: '#07382e' }}>
+              <h3 className="h6 fw-bold mb-2" style={{ color: 'var(--mm-primary)' }}>
                 Description
               </h3>
               <p style={{ whiteSpace: 'pre-line' }}>{report.description}</p>
@@ -191,10 +192,10 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
           </Col>
 
           <Col lg={4}>
-            <section className="rounded-3 p-4" style={panelStyle}>
+            <section className="mm-card rounded-3 p-4" style={panelStyle}>
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                  <h2 className="h4 fw-bold mb-1" style={{ color: '#07382e' }}>
+                  <h2 className="h4 fw-bold mb-1" style={{ color: 'var(--mm-primary)' }}>
                     Nearby Reports
                   </h2>
                   <p className="text-muted small mb-0">Other reports at this location.</p>
@@ -207,7 +208,7 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
 
               {related.length === 0 ? (
                 <div className="d-flex align-items-start gap-3 py-3">
-                  <div className="rounded-3 p-3" style={{ backgroundColor: '#e9f0eb' }}>
+                  <div className="mm-card rounded-3 p-3" style={{ backgroundColor: '#e9f0eb' }}>
                     <GeoAlt size={28} color="#146a4a" />
                   </div>
 
@@ -228,7 +229,7 @@ const ReportDetailsPage = async ({ params }: ReportDetailsPageProps) => {
                       key={item.id}
                       href={`/report/${item.id}`}
                       className="d-flex justify-content-between align-items-center gap-2 rounded-3 p-3 text-decoration-none"
-                      style={{ backgroundColor: '#f6f6f0', color: '#07382e' }}
+                      style={{ backgroundColor: 'var(--mm-background)', color: 'var(--mm-primary)' }}
                     >
                       <span className="fw-semibold">{item.title}</span>
                       <Badge bg={reportStatusVariants[item.status]}>{reportStatusLabels[item.status]}</Badge>

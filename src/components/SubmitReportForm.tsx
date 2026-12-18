@@ -96,16 +96,16 @@ const SubmitReportForm: React.FC = () => {
 
   return (
     <section
-      className="rounded-3 p-4"
+      className="mm-card rounded-3 p-4"
       style={{
         backgroundColor: '#fff',
-        border: '1px solid #d9ded5',
+        border: '1px solid var(--mm-border)',
       }}
     >
       <div className="mb-3">
         <h2
           className="h4 fw-bold mb-1"
-          style={{ color: '#07382e' }}
+          style={{ color: 'var(--mm-primary)' }}
         >
           Report Details
         </h2>

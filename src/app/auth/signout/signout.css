@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   padding: 60px 0;
-  color: #f5f5ef;
-  background-color: #052e29;
+  color: var(--mm-background);
+  background-color: var(--mm-primary);
 
   background-image:
     linear-gradient(
@@ -29,7 +29,7 @@
 /* Sign out card */
 .signout-card {
   background-color: rgba(3, 30, 25, 0.96);
-  color: #f5f5ef;
+  color: var(--mm-background);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
@@ -71,7 +71,7 @@
   width: 100%;
   padding: 13px;
   background-color: #eae28e;
-  color: #052e29;
+  color: var(--mm-primary);
   border: 1px solid #eae28e;
   border-radius: 8px;
   font-weight: 700;
@@ -81,7 +81,7 @@
 .signout-card .signout-button:hover {
   background-color: #d7cd70;
   border-color: #d7cd70;
-  color: #052e29;
+  color: var(--mm-primary);
   transform: translateY(-2px);
 }
 
@@ -90,7 +90,7 @@
   width: 100%;
   padding: 13px;
   background-color: transparent;
-  color: #f5f5ef;
+  color: var(--mm-background);
   border: 1px solid #b5c9c2;
   border-radius: 8px;
   font-weight: 600;
@@ -99,8 +99,8 @@
 
 .signout-card .cancel-button:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  border-color: #f5f5ef;
-  color: #f5f5ef;
+  border-color: var(--mm-background);
+  color: var(--mm-background);
   transform: translateY(-2px);
 }
 

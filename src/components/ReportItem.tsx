@@ -3,7 +3,8 @@ import { Badge } from 'react-bootstrap';
 import { MaintenanceReport } from '@prisma/client';
 import FavoriteButton from '@/components/FavoriteButton';
 import StatusSelect from '@/components/StatusSelect';
-import { reportCategoryLabels, reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
+import { reportStatusLabels, reportStatusVariants } from '@/lib/reportLabels';
+import CategoryIcon from '@/components/CategoryIcon';
 
 type ReportItemProps = MaintenanceReport & {
   /** Adds a star cell at the end of the row. Only the Browse table turns this on. */
@@ -34,7 +35,7 @@ const ReportItem = ({
     <td>
       <Link href={`/report/${id}`}>{title}</Link>
     </td>
-    <td>{reportCategoryLabels[category]}</td>
+    <td><CategoryIcon category={category} /></td>
     <td>
       {latitude !== null && longitude !== null ? (
         <Link href={`/map?report=${id}`}>{location}</Link>

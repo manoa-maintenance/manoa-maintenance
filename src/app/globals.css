@@ -2,6 +2,60 @@
   --mm-cream: #f6f5f1;
   --mm-green-dark: #02261f;
   --mm-yellow: #e8e08c;
+
+  /* UH Manoa-inspired site theme. Change colors here, not on each page. */
+  --mm-primary: #024731;
+  --mm-secondary: #198754;
+  --mm-background: #f4f7f5;
+  --mm-card: #ffffff;
+  --mm-text: #212529;
+  --mm-border: #d9ded5;
+  --mm-shadow: 0 1px 2px rgba(2, 40, 30, 0.06), 0 4px 12px rgba(2, 40, 30, 0.08);
+  --mm-shadow-hover: 0 2px 4px rgba(2, 40, 30, 0.08), 0 10px 24px rgba(2, 40, 30, 0.14);
+}
+
+/* Shared site look: cards with soft shadows and rounded corners */
+.mm-card {
+  background: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 14px;
+  box-shadow: var(--mm-shadow);
+}
+
+/* Cards that lift on hover */
+.mm-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mm-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mm-shadow-hover);
+}
+
+/* Report table rows highlight on hover */
+.mm-table-hover tbody tr {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mm-table-hover tbody tr:hover {
+  background-color: #eef5f1;
+  box-shadow: inset 4px 0 0 var(--mm-secondary);
+}
+
+/* Spacing between page sections */
+.mm-section + .mm-section {
+  margin-top: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-card-hover,
+  .mm-card-hover:hover {
+    transition: none;
+    transform: none;
+  }
+  .mm-table-hover tbody tr {
+    transition: none;
+  }
 }
 
 /* Navbar */
@@ -50,8 +104,8 @@
 /* Green action buttons on the Browse page (Apply, Add Report) */
 .btn-mm-green,
 .btn-mm-green:focus-visible {
-  background: #024731;
-  border: 1.5px solid #024731;
+  background: var(--mm-primary);
+  border: 1.5px solid var(--mm-primary);
   color: #fff;
   font-weight: 600;
 }
@@ -60,6 +114,28 @@
   background: #013624;
   border-color: #013624;
   color: #fff;
+}
+
+/* Highlighted navigation item for the current page */
+.mm-navbar .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 3px solid var(--mm-yellow);
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+/* Category icon next to each report's category */
+.mm-category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: #e9f0eb;
+  color: var(--mm-primary);
+  margin-right: 0.5rem;
+  vertical-align: middle;
 }
 
 /* Landing page */

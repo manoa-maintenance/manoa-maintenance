@@ -56,10 +56,10 @@ const onSubmit = async (data: ChangePasswordForm) => {
   }
 
   return (
-    <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
+    <main style={{ backgroundColor: 'var(--mm-background)', minHeight: '100vh' }}>
       <div
         style={{
-          backgroundColor: '#06382e',
+          backgroundColor: 'var(--mm-primary)',
           color: '#fff',
           padding: '48px 0',
         }}
@@ -98,7 +98,7 @@ const onSubmit = async (data: ChangePasswordForm) => {
               }}
             >
               <Card.Body className="p-4 p-md-5">
-                <h4 className="fw-bold mb-2" style={{ color: '#06382e' }}>
+                <h4 className="fw-bold mb-2" style={{ color: 'var(--mm-primary)' }}>
                   Update Your Password
                 </h4>
 
@@ -149,8 +149,8 @@ const onSubmit = async (data: ChangePasswordForm) => {
                         type="submit"
                         className="w-100 fw-semibold"
                         style={{
-                          backgroundColor: '#06382e',
-                          borderColor: '#06382e',
+                          backgroundColor: 'var(--mm-primary)',
+                          borderColor: 'var(--mm-primary)',
                           padding: '10px',
                         }}
                       >
