@@ -302,6 +302,7 @@ const SubmitReportForm: React.FC = () => {
           <Button
             type="submit"
             variant="success"
+            className="mm-btn-lift"
             disabled={isPending}
           >
             {isPending ? (

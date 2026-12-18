@@ -66,7 +66,7 @@ const ReportFilters = ({ location, status, category, sort, addReportHref }: Repo
         <Button href="/list" variant="outline-secondary" size="sm">
           Clear
         </Button>
-        <Button href={addReportHref} variant="success" size="sm" className="ms-auto">
+        <Button href={addReportHref} variant="success" size="sm" className="ms-auto mm-btn-lift">
           Add Report <ArrowRight className="ms-1" />
         </Button>
       </Col>

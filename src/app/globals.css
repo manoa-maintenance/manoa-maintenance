@@ -278,3 +278,29 @@ body:has(.facility-landing) .mm-navbar {
   flex: 1;
   font-weight: 600;
 }
+
+/* Buttons that lift on hover */
+.mm-btn-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.mm-btn-lift:hover,
+.mm-btn-lift:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--mm-shadow-hover);
+}
+
+.mm-btn-lift:active {
+  transform: translateY(0);
+  box-shadow: var(--mm-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-btn-lift,
+  .mm-btn-lift:hover,
+  .mm-btn-lift:focus-visible,
+  .mm-btn-lift:active {
+    transition: none;
+    transform: none;
+  }
+}

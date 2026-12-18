@@ -101,10 +101,10 @@ const NavBar: React.FC = () => {
               </>
             ) : (
               <>
-                <Link id="login-button" href="/auth/signin" className="btn mm-btn-login">
+                <Link id="login-button" href="/auth/signin" className="btn mm-btn-login mm-btn-lift">
                   Login
                 </Link>
-                <Link id="signup-button" href="/auth/signup" className="btn mm-btn-signup">
+                <Link id="signup-button" href="/auth/signup" className="btn mm-btn-signup mm-btn-lift">
                   Sign Up
                 </Link>
               </>
