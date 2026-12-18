@@ -34,7 +34,7 @@ const NavBar: React.FC = () => {
               id="browse-reports-nav"
               href="/list"
               active={pathName === '/list'}
-              className="mm-nav-link"
+              className="mm-nav-link mm-btn-lift"
             >
               Browse Reports
             </Nav.Link>
@@ -43,7 +43,7 @@ const NavBar: React.FC = () => {
               id="submit-report-nav"
               href={protectedHref('/submit')}
               active={pathName === '/submit'}
-              className="mm-nav-link"
+              className="mm-nav-link mm-btn-lift"
             >
               Submit Report
             </Nav.Link>
@@ -52,7 +52,7 @@ const NavBar: React.FC = () => {
               id="campus-map-nav"
               href="/map"
               active={pathName === '/map'}
-              className="mm-nav-link"
+              className="mm-nav-link mm-btn-lift"
             >
               Campus Map
             </Nav.Link>
@@ -61,7 +61,7 @@ const NavBar: React.FC = () => {
               id="dashboard-nav"
               href={protectedHref('/dashboard')}
               active={pathName === '/dashboard'}
-              className="mm-nav-link"
+              className="mm-nav-link mm-btn-lift"
             >
               My Dashboard
             </Nav.Link>
@@ -70,7 +70,7 @@ const NavBar: React.FC = () => {
               id="feedback-nav"
               href="/feedback"
               active={pathName === '/feedback'}
-              className="mm-nav-link"
+              className="mm-nav-link mm-btn-lift"
             >
               Feedback
             </Nav.Link>
