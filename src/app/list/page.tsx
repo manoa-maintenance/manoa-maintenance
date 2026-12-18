@@ -4,6 +4,7 @@ import { Search } from 'react-bootstrap-icons';
 import { prisma } from '@/lib/prisma';
 import ReportItem from '@/components/ReportItem';
 import ReportFilters from '@/components/ReportFilters';
+import CampusOverview from '@/components/CampusOverview';
 import { auth } from '@/lib/auth';
 
 type BrowsePageProps = {
@@ -41,6 +42,20 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
   });
   const favoritedIds = new Set(rows.filter((row) => row.favorites.length > 0).map((row) => row.id));
 
+  // Campus-wide counts, ignoring the filters, so the overview always shows the whole campus.
+  const statusCounts = await prisma.maintenanceReport.groupBy({
+    by: ['status'],
+    _count: { _all: true },
+  });
+  const countFor = (status: ReportStatus) =>
+    statusCounts.find((row) => row.status === status)?._count._all ?? 0;
+  const campusCounts = {
+    pending: countFor(ReportStatus.PENDING),
+    inProgress: countFor(ReportStatus.IN_PROGRESS),
+    resolved: countFor(ReportStatus.RESOLVED),
+    total: statusCounts.reduce((sum, row) => sum + row._count._all, 0),
+  };
+
   return (
     <main style={{ backgroundColor: '#f6f6f0', minHeight: '100vh' }}>
       <div
@@ -74,6 +89,8 @@ const BrowsePage = async ({ searchParams }: BrowsePageProps) => {
       </div>
 
       <Container className="py-5">
+        <CampusOverview {...campusCounts} />
+
         <section
           className="rounded-3 p-4 mb-4"
           style={{
